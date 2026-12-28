@@ -1,0 +1,229 @@
+{
+  "bodies": {
+    "mochi":   { "label": "Mochi",   "blob": { "n": 2.35, "s": [1.12, 0.88, 1.0], "taper": 0.12, "flat": 0.72 }, "face": [0, 0.02], "faceScale": 1.0 },
+    "ball":    { "label": "Ball",    "blob": { "n": 2, "s": [1, 1, 1], "flat": 0.9 }, "face": [0, 0.04], "faceScale": 1.0 },
+    "gumdrop": { "label": "Gumdrop", "blob": { "n": 2.2, "s": [0.94, 1.12, 0.9], "taper": 0.22, "flat": 0.78 }, "face": [0, 0.1], "faceScale": 0.92 },
+    "egg":     { "label": "Egg",     "blob": { "n": 2, "s": [0.88, 1.08, 0.88], "taper": 0.14, "flat": 0.9 }, "face": [0, 0.08], "faceScale": 0.9 },
+    "bean":    { "label": "Bean",    "blob": { "n": 2.6, "s": [0.78, 1.18, 0.76], "belly": 0.04, "flat": 0.9 }, "face": [0, 0.26], "faceScale": 0.82 },
+    "pudding": { "label": "Pudding", "blob": { "n": 3.6, "s": [0.94, 0.86, 0.9], "taper": 0.16, "flat": 0.86 }, "face": [0, 0.02], "faceScale": 0.94 },
+    "cube":    { "label": "Cube",    "blob": { "n": 5, "s": [0.9, 0.88, 0.84], "flat": 1 }, "face": [0, 0.04], "faceScale": 0.95 },
+    "pear":    { "label": "Pear",    "blob": { "n": 2.1, "s": [0.82, 1.12, 0.8], "taper": 0.36, "flat": 0.8 }, "face": [0, 0.24], "faceScale": 0.74 },
+    "drop":    { "label": "Drop",    "blob": { "n": 2.1, "s": [1.0, 0.9, 0.95], "taper": 0.1, "flat": 0.76, "tip": 0.62, "tipPow": 9, "curl": 0.2 }, "face": [0, -0.02], "faceScale": 0.95 },
+    "ghost":   { "label": "Ghost",   "blob": { "n": 2.3, "s": [0.86, 1.12, 0.8], "flat": 0.7, "hem": 0.13, "hemN": 7 }, "face": [0, 0.22], "faceScale": 0.86 },
+    "cloud":   { "label": "Cloud",   "blob": { "n": 2.1, "s": [1.12, 0.92, 0.8], "petals": 8, "petal": 0.1, "phase": 90, "puff": true, "flat": 0.78 }, "face": [0, 0.0], "faceScale": 1.0 },
+    "star":    { "label": "Star",    "blob": { "n": 2, "s": [1.08, 1.08, 0.66], "petals": 5, "petal": 0.2, "phase": 90, "flat": 1 }, "face": [0, 0.04], "faceScale": 0.8 },
+    "flower":  { "label": "Flower",  "blob": { "n": 2, "s": [1.0, 1.0, 0.6], "petals": 6, "petal": 0.17, "phase": 90, "puff": true, "flat": 1 }, "face": [0, 0.02], "faceScale": 0.86, "stance": [0.72, 0.1] },
+    "heart":   { "label": "Heart",   "blob": { "n": 2, "s": [1.04, 0.98, 0.66], "heart": 0.62, "flat": 1 }, "face": [0, 0.12], "faceScale": 0.9, "stance": [0.5, 0.14] }
+  },
+  "patterns": { "plain": "Plain", "fade": "Fade", "belly": "Belly", "spots": "Spots", "stripes": "Stripes", "split": "Split" },
+  "finishes": { "clay": "Clay", "gloss": "Glossy", "pearl": "Pearl", "toon": "Toon" },
+  "backgrounds": { "none": "None", "plain": "Plain", "fade": "Fade" },
+  "eyes": {
+    "bead":    { "label": "Bead", "prims": [
+      { "p": "blob", "s": [0.1, 0.115, 0.055], "c": "ink", "f": "gloss" },
+      { "p": "blob", "at": [0.032, 0.042, 0.05], "s": [0.03, 0.03, 0.012], "c": "#ffffff" } ] },
+    "sparkle": { "label": "Sparkle", "prims": [
+      { "p": "blob", "s": [0.135, 0.155, 0.06], "c": "ink", "f": "gloss" },
+      { "p": "blob", "at": [0.045, 0.06, 0.052], "s": [0.045, 0.048, 0.014], "c": "#ffffff" },
+      { "p": "blob", "at": [-0.045, -0.055, 0.052], "s": [0.022, 0.022, 0.012], "c": "#ffffff" } ] },
+    "googly":  { "label": "Googly", "prims": [
+      { "p": "blob", "s": [0.16, 0.16, 0.07], "c": "#ffffff", "f": "gloss" },
+      { "p": "blob", "at": [-0.02, -0.02, 0.055], "s": [0.08, 0.085, 0.03], "c": "ink", "f": "gloss" },
+      { "p": "blob", "at": [0.012, 0.018, 0.084], "s": [0.022, 0.022, 0.008], "c": "#ffffff" } ] },
+    "happy":   { "label": "Happy", "prims": [
+      { "p": "tube", "face": [[-0.11, -0.04], [-0.06, 0.035], [0, 0.06], [0.06, 0.035], [0.11, -0.04]], "r": 0.026, "c": "ink" } ] },
+    "sleepy":  { "label": "Sleepy", "prims": [
+      { "p": "tube", "face": [[-0.11, 0.03], [-0.06, -0.025], [0, -0.045], [0.06, -0.025], [0.11, 0.03]], "r": 0.024, "c": "ink" } ] },
+    "wink":    { "label": "Wink", "right": [
+      { "p": "blob", "s": [0.11, 0.125, 0.055], "c": "ink", "f": "gloss" },
+      { "p": "blob", "at": [0.036, 0.046, 0.05], "s": [0.034, 0.034, 0.012], "c": "#ffffff" } ], "left": [
+      { "p": "tube", "face": [[-0.1, -0.035], [-0.05, 0.03], [0, 0.05], [0.05, 0.03], [0.1, -0.035]], "r": 0.026, "c": "ink" } ] },
+    "calm":    { "label": "Calm", "prims": [
+      { "p": "blob", "s": [0.125, 0.125, 0.05], "c": "ink", "f": "gloss" },
+      { "p": "blob", "at": [0.03, -0.01, 0.046], "s": [0.028, 0.028, 0.012], "c": "#ffffff" },
+      { "p": "blob", "b": { "flat": 0.05 }, "at": [0, 0.012, 0.012], "s": [0.155, 0.15, 0.062], "c": "body" } ] },
+    "one":     { "label": "One eye", "single": true, "prims": [
+      { "p": "blob", "s": [0.27, 0.27, 0.09], "c": "#ffffff", "f": "gloss" },
+      { "p": "blob", "at": [0, 0, 0.075], "s": [0.15, 0.15, 0.03], "c": "iris", "f": "gloss" },
+      { "p": "blob", "at": [0, 0, 0.1], "s": [0.08, 0.08, 0.014], "c": "ink", "f": "gloss" },
+      { "p": "blob", "at": [0.055, 0.06, 0.108], "s": [0.035, 0.035, 0.01], "c": "#ffffff" } ] },
+    "none":    { "label": "None", "prims": [] }
+  },
+  "mouths": {
+    "smile":  { "label": "Smile", "prims": [
+      { "p": "tube", "face": [[-0.12, 0.025], [-0.07, -0.025], [0, -0.045], [0.07, -0.025], [0.12, 0.025]], "r": 0.02, "c": "mouth" } ] },
+    "grin":   { "label": "Grin", "prims": [
+      { "p": "blob", "b": { "flat": 0.12 }, "rot": [0, 0, 180], "at": [0, -0.01, 0], "s": [0.145, 0.13, 0.03], "c": "mouth" },
+      { "p": "blob", "at": [0, -0.09, 0.012], "s": [0.075, 0.045, 0.026], "c": "#ff7a8a" } ] },
+    "cat":    { "label": "Cat", "prims": [
+      { "p": "tube", "face": [[-0.13, 0.015], [-0.095, -0.035], [-0.04, -0.035], [0, 0.02], [0.04, -0.035], [0.095, -0.035], [0.13, 0.015]], "r": 0.019, "c": "mouth" },
+      { "p": "blob", "at": [0, 0.045, 0.01], "s": [0.036, 0.026, 0.024], "c": "mouth" } ] },
+    "oh":     { "label": "Oh", "prims": [
+      { "p": "blob", "at": [0, -0.02, 0], "s": [0.055, 0.068, 0.026], "c": "mouth" } ] },
+    "tongue": { "label": "Tongue", "prims": [
+      { "p": "blob", "at": [0.045, -0.075, 0.008], "s": [0.05, 0.062, 0.03], "c": "#ff7a8a" },
+      { "p": "tube", "face": [[-0.12, 0.02], [-0.06, -0.025], [0, -0.035], [0.06, -0.025], [0.12, 0.02]], "r": 0.021, "c": "mouth" } ] },
+    "fang":   { "label": "Fang", "prims": [
+      { "p": "blob", "b": { "taper": -0.45 }, "at": [0.06, -0.06, 0.01], "s": [0.03, 0.045, 0.02], "c": "#ffffff" },
+      { "p": "tube", "face": [[-0.12, 0.02], [-0.06, -0.022], [0, -0.034], [0.06, -0.022], [0.12, 0.02]], "r": 0.02, "c": "mouth" } ] },
+    "beak":   { "label": "Beak", "prims": [
+      { "p": "blob", "b": { "n": 1.7 }, "at": [0, 0.02, 0.02], "s": [0.12, 0.075, 0.14], "c": "#ffb02e" } ] },
+    "flat":   { "label": "Flat", "prims": [
+      { "p": "tube", "face": [[-0.08, -0.02], [0, -0.02], [0.08, -0.02]], "r": 0.02, "c": "mouth" } ] },
+    "none":   { "label": "None", "prims": [] }
+  },
+  "cheeks": {
+    "blush":    { "label": "Blush", "prims": [ { "p": "blob", "at": [0.5, -0.1, -0.004], "s": [0.12, 0.08, 0.016], "c": "blush", "mirror": true } ] },
+    "freckles": { "label": "Freckles", "prims": [
+      { "p": "blob", "at": [0.44, -0.07, 0], "s": [0.022, 0.022, 0.008], "c": "dark", "mirror": true },
+      { "p": "blob", "at": [0.52, -0.04, 0], "s": [0.022, 0.022, 0.008], "c": "dark", "mirror": true },
+      { "p": "blob", "at": [0.51, -0.12, 0], "s": [0.022, 0.022, 0.008], "c": "dark", "mirror": true } ] },
+    "none":     { "label": "None", "prims": [] }
+  },
+  "arms": {
+    "nubs":  { "label": "Nubs", "prims": [ { "p": "blob", "on": [1, -0.18, 0.18], "rot": [0, 0, -34], "at": [0.03, 0.1, 0], "s": [0.13, 0.24, 0.14], "c": "body", "mirror": true } ] },
+    "wave":  { "label": "Wave", "prims": [
+      { "p": "blob", "on": [1, 0.02, 0.14], "rot": [0, 0, 44], "at": [-0.08, 0.16, 0], "s": [0.12, 0.29, 0.13], "c": "body" },
+      { "p": "blob", "on": [-1, -0.18, 0.18], "rot": [0, 0, 34], "at": [-0.03, 0.1, 0], "s": [0.13, 0.24, 0.14], "c": "body" } ] },
+    "cheer": { "label": "Cheer", "prims": [ { "p": "blob", "on": [1, 0.1, 0.1], "rot": [0, 0, 44], "at": [-0.08, 0.16, 0], "s": [0.12, 0.28, 0.13], "c": "body", "mirror": true } ] },
+    "none":  { "label": "None", "prims": [] }
+  },
+  "feet": {
+    "stubs": { "label": "Stubs", "prims": [ { "p": "blob", "b": { "flat": 0.55 }, "ground": [0.42, 0.3], "s": [0.25, 0.2, 0.31], "c": "dark", "mirror": true } ] },
+    "paws":  { "label": "Paws", "prims": [
+      { "p": "blob", "b": { "flat": 0.55 }, "ground": [0.44, 0.42], "s": [0.27, 0.2, 0.33], "c": "body", "mirror": true } ] },
+    "none":  { "label": "None", "prims": [] }
+  },
+  "objects": {
+    "top-hat": { "label": "Top hat", "group": "head", "seat": 0.5, "colors": ["#2d3047", "#ff6b6b"], "prims": [
+      { "p": "lathe", "pts": [[0, -0.04], [0.8, -0.04], [0.8, 0.05], [0.5, 0.05], [0.54, 0.8], [0, 0.8]], "round": 0.045, "c": "main" },
+      { "p": "lathe", "pts": [[0.48, 0.05], [0.535, 0.06], [0.545, 0.22], [0.48, 0.23]], "round": 0.02, "c": "second" } ] },
+    "beanie": { "label": "Beanie", "group": "head", "seat": 0.68, "colors": ["#ff8a5b", "#fff1d6"], "prims": [
+      { "p": "lathe", "smooth": true, "pts": [[0.7, 0], [0.71, 0.18], [0.6, 0.46], [0.34, 0.66], [0, 0.72]], "c": "main" },
+      { "p": "torus", "R": 0.67, "r": 0.115, "at": [0, 0.04, 0], "s": [1, 1.15, 1], "c": "second" },
+      { "p": "blob", "b": { "petals": 9, "petal": 0.05 }, "at": [0, 0.8, 0], "s": 0.17, "c": "second" } ] },
+    "party-hat": { "label": "Party hat", "group": "head", "seat": 0.4, "colors": ["#ffd166", "#ef476f"], "prims": [
+      { "p": "lathe", "pts": [[0, -0.02], [0.44, -0.02], [0.03, 0.92], [0, 0.93]], "round": 0.03, "c": "main" },
+      { "p": "torus", "R": 0.32, "r": 0.035, "at": [0, 0.25, 0], "c": "second" },
+      { "p": "torus", "R": 0.2, "r": 0.03, "at": [0, 0.52, 0], "c": "second" },
+      { "p": "blob", "b": { "petals": 7, "petal": 0.08 }, "at": [0, 0.95, 0], "s": 0.11, "c": "second" } ] },
+    "crown": { "label": "Crown", "group": "head", "seat": 0.44, "finish": "gloss", "colors": ["#ffc93c", "#ff4d6d"], "prims": [
+      { "p": "lathe", "pts": [[0.44, -0.04], [0.52, -0.04], [0.58, 0.26], [0.5, 0.26], [0.44, -0.04]], "round": 0.02, "c": "main" },
+      { "p": "lathe", "pts": [[0, 0], [0.15, 0], [0.02, 0.28], [0, 0.28]], "round": 0.02, "at": [0.54, 0.22, 0], "rot": [0, 0, -8], "s": [0.42, 1, 1], "repeat": 6, "c": "main" },
+      { "p": "blob", "at": [0.585, 0.53, 0], "s": 0.055, "repeat": 6, "c": "second" },
+      { "p": "blob", "at": [0.545, 0.1, 0], "s": [0.03, 0.05, 0.05], "repeat": 6, "c": "second" } ] },
+    "wizard-hat": { "label": "Wizard hat", "group": "head", "seat": 0.5, "colors": ["#5f4bb6", "#ffd166"], "prims": [
+      { "p": "lathe", "pts": [[0, -0.05], [0.84, -0.08], [0.84, 0.0], [0.5, 0.05], [0.24, 0.62], [0, 0.66]], "round": 0.05, "c": "main" },
+      { "p": "tube", "pts": [[0, 0.5, 0], [0.02, 0.72, 0], [0.12, 0.92, -0.02], [0.3, 1.0, -0.04]], "r": 0.23, "k": [1, 0.62, 0.36, 0.16], "c": "main" },
+      { "p": "lathe", "pts": [[0.42, 0.04], [0.51, 0.05], [0.45, 0.19], [0.4, 0.2]], "round": 0.02, "c": "second" },
+      { "p": "blob", "b": { "petals": 5, "petal": 0.3, "phase": 90 }, "at": [0, 0.32, 0.4], "rot": [-24, 0, 0], "s": [0.11, 0.11, 0.045], "c": "second" } ] },
+    "mushroom": { "label": "Mushroom cap", "group": "head", "seat": 0.72, "colors": ["#f25f5c", "#fff6e5"], "prims": [
+      { "p": "lathe", "smooth": true, "pts": [[0, 0.02], [0.62, -0.02], [1.02, -0.02], [1.08, 0.12], [0.88, 0.48], [0.48, 0.7], [0, 0.78]], "c": "main" },
+      { "p": "blob", "at": [0.0, 0.72, 0.18], "rot": [18, 0, 0], "s": [0.2, 0.09, 0.2], "c": "second" },
+      { "p": "blob", "at": [0.93, 0.37, 0.0], "rot": [0, 0, -58], "s": [0.16, 0.07, 0.16], "repeat": 7, "c": "second" } ] },
+    "propeller": { "label": "Propeller cap", "group": "head", "seat": 0.62, "colors": ["#3a86ff", "#ffbe0b"], "prims": [
+      { "p": "lathe", "smooth": true, "pts": [[0.64, -0.02], [0.64, 0.12], [0.5, 0.36], [0.26, 0.48], [0, 0.52]], "c": "main" },
+      { "p": "blob", "b": { "flat": 0.2 }, "at": [0, 0.02, 0.62], "rot": [8, 0, 0], "s": [0.42, 0.06, 0.34], "c": "second" },
+      { "p": "tube", "pts": [[0, 0.48, 0], [0, 0.66, 0]], "r": 0.03, "c": "second" },
+      { "p": "blob", "at": [0.23, 0.67, 0], "rot": [28, 0, 0], "s": [0.23, 0.025, 0.08], "repeat": 2, "c": "second" },
+      { "p": "blob", "at": [0, 0.68, 0], "s": 0.06, "c": "main" } ] },
+    "halo": { "label": "Halo", "group": "head", "seat": 0.3, "finish": "gloss", "colors": ["#ffd84d", "#ffd84d"], "prims": [
+      { "p": "torus", "R": 0.46, "r": 0.055, "at": [0, 0.42, 0], "rot": [16, 0, 0], "c": "main" } ] },
+    "sprout": { "label": "Sprout", "group": "head", "seat": 0, "colors": ["#57b86b", "#3f9a55"], "prims": [
+      { "p": "tube", "pts": [[0, -0.08, 0], [0.01, 0.12, 0], [0.0, 0.3, 0]], "r": 0.035, "c": "second" },
+      { "p": "blob", "b": { "n": 1.75 }, "at": [0.2, 0.36, 0], "rot": [0, 0, 24], "s": [0.22, 0.045, 0.125], "c": "main" },
+      { "p": "blob", "b": { "n": 1.75 }, "at": [-0.17, 0.39, 0], "rot": [0, 0, -32], "s": [0.18, 0.045, 0.11], "c": "main" } ] },
+    "antenna": { "label": "Antenna", "group": "head", "seat": 0, "colors": ["#ff5d8f", "#4a4e69"], "prims": [
+      { "p": "tube", "pts": [[0, -0.08, 0], [0.03, 0.18, 0], [-0.02, 0.42, 0]], "r": 0.028, "c": "second" },
+      { "p": "blob", "at": [-0.02, 0.5, 0], "s": 0.12, "c": "main", "f": "gloss" } ] },
+    "antennae": { "label": "Two antennae", "group": "head", "seat": 0, "colors": ["#ffd166", "#4a4e69"], "prims": [
+      { "p": "tube", "pts": [[0.1, -0.1, 0], [0.18, 0.2, 0], [0.38, 0.42, 0.02]], "r": 0.026, "c": "second", "mirror": true },
+      { "p": "blob", "at": [0.42, 0.46, 0.02], "s": 0.09, "c": "main", "f": "gloss", "mirror": true } ] },
+    "cat-ears": { "label": "Cat ears", "group": "ears", "at": [90, 54], "seat": 0, "mirror": true, "colors": ["body", "#ffb3c1"], "prims": [
+      { "p": "lathe", "pts": [[0, -0.14], [0.27, -0.14], [0.05, 0.36], [0, 0.38]], "round": 0.07, "s": [1, 1, 0.5], "c": "main" },
+      { "p": "lathe", "pts": [[0, -0.06], [0.17, -0.06], [0.03, 0.25], [0, 0.26]], "round": 0.05, "at": [0, 0, 0.075], "s": [1, 1, 0.45], "c": "second" } ] },
+    "bunny-ears": { "label": "Bunny ears", "group": "ears", "at": [90, 68], "seat": 0, "mirror": true, "colors": ["body", "#ffb3c1"], "prims": [
+      { "p": "blob", "at": [-0.05, 0.42, 0], "rot": [0, 0, 8], "s": [0.17, 0.52, 0.1], "c": "main" },
+      { "p": "blob", "at": [-0.05, 0.42, 0.06], "rot": [0, 0, 8], "s": [0.09, 0.38, 0.06], "c": "second" } ] },
+    "bear-ears": { "label": "Bear ears", "group": "ears", "at": [90, 48], "seat": 0, "mirror": true, "colors": ["body", "#ffd6ba"], "prims": [
+      { "p": "blob", "at": [0, 0.1, 0], "s": [0.25, 0.25, 0.14], "c": "main" },
+      { "p": "blob", "at": [0, 0.11, 0.07], "s": [0.15, 0.15, 0.09], "c": "second" } ] },
+    "horns": { "label": "Horns", "group": "ears", "at": [90, 56], "seat": 0, "mirror": true, "colors": ["#fff1d6", "#fff1d6"], "prims": [
+      { "p": "tube", "pts": [[0, -0.1, 0], [0.05, 0.12, 0], [0.02, 0.28, 0], [-0.08, 0.4, 0]], "r": 0.13, "k": [1, 0.8, 0.5, 0.12], "c": "main" } ] },
+    "headphones": { "label": "Headphones", "group": "ears", "wear": true, "colors": ["#4a4e69", "#ff6b6b"], "prims": [
+      { "p": "tube", "surf": [[1, 0.2, 0], [0.78, 0.62, 0], [0.42, 0.9, 0], [0, 1, 0], [-0.42, 0.9, 0], [-0.78, 0.62, 0], [-1, 0.2, 0]], "out": 0.06, "r": 0.05, "w": 0.1, "c": "main" },
+      { "p": "lathe", "on": [1, 0.1, 0], "pts": [[0, -0.05], [0.25, -0.05], [0.25, 0.1], [0, 0.1]], "round": 0.05, "c": "second", "mirror": true },
+      { "p": "lathe", "on": [1, 0.1, 0], "pts": [[0, 0.06], [0.17, 0.06], [0.17, 0.16], [0, 0.16]], "round": 0.04, "c": "main", "mirror": true } ] },
+    "headset": { "label": "Headset", "group": "ears", "wear": true, "colors": ["#22304a", "#3ddc97"], "prims": [
+      { "p": "tube", "surf": [[1, 0.2, 0], [0.78, 0.62, 0], [0.42, 0.9, 0], [0, 1, 0], [-0.42, 0.9, 0], [-0.78, 0.62, 0], [-1, 0.2, 0]], "out": 0.05, "r": 0.04, "w": 0.07, "c": "main" },
+      { "p": "lathe", "on": [1, 0.1, 0], "pts": [[0, -0.05], [0.2, -0.05], [0.2, 0.11], [0, 0.11]], "round": 0.05, "c": "main", "mirror": true },
+      { "p": "tube", "surf": [[-1, 0.02, 0.06], [-0.92, -0.2, 0.42], [-0.6, -0.3, 0.8], [-0.36, -0.3, 0.95]], "out": 0.1, "r": 0.022, "c": "main" },
+      { "p": "blob", "on": [-0.33, -0.3, 0.96], "at": [0, 0.1, 0], "s": [0.07, 0.055, 0.055], "c": "second" } ] },
+    "glasses": { "label": "Glasses", "group": "face", "wear": true, "colors": ["#2d3047", "#2d3047"], "prims": [
+      { "p": "torus", "eyes": true, "R": 0.205, "r": 0.024, "rot": [90, 0, 0], "at": [0, 0, 0.075], "c": "main" },
+      { "p": "tube", "bridge": 0.205, "out": 0.085, "r": 0.022, "c": "main" },
+      { "p": "tube", "temple": 0.205, "out": 0.05, "r": 0.02, "c": "main", "mirror": true } ] },
+    "shades": { "label": "Sunglasses", "group": "face", "wear": true, "finish": "gloss", "colors": ["#1d1f2b", "#1d1f2b"], "prims": [
+      { "p": "blob", "b": { "n": 3.2, "taper": -0.12 }, "eyes": true, "s": [0.235, 0.17, 0.05], "at": [0, -0.01, 0.075], "c": "main" },
+      { "p": "tube", "bridge": 0.2, "out": 0.095, "r": 0.028, "c": "second" },
+      { "p": "tube", "temple": 0.21, "out": 0.05, "r": 0.022, "c": "second", "mirror": true } ] },
+    "moustache": { "label": "Moustache", "group": "face", "wear": true, "colors": ["#5a3e36", "#5a3e36"], "prims": [
+      { "p": "tube", "mouth": [[0.0, 0.085], [0.09, 0.075], [0.19, 0.045], [0.27, 0.1]], "out": 0.03, "r": 0.05, "k": [0.9, 1.05, 0.7, 0.15], "c": "main", "mirror": true } ] },
+    "bow-tie": { "label": "Bow tie", "group": "neck", "at": [0, -38], "seat": 0, "colors": ["#ef476f", "#c9304f"], "prims": [
+      { "p": "blob", "b": { "taper": 0.45 }, "at": [0.17, 0.04, 0], "rot": [0, 90, 90], "s": [0.12, 0.17, 0.07], "c": "main" },
+      { "p": "blob", "b": { "taper": 0.45 }, "at": [-0.17, 0.04, 0], "rot": [0, 90, -90], "s": [0.12, 0.17, 0.07], "c": "main" },
+      { "p": "blob", "at": [0, 0.06, 0], "s": [0.065, 0.06, 0.075], "c": "second" } ] },
+    "scarf": { "label": "Scarf", "group": "neck", "wear": true, "colors": ["#ef476f", "#ffd166"], "prims": [
+      { "p": "tube", "closed": true, "surf": [[0, -0.42, 1], [0.7, -0.42, 0.7], [1, -0.42, 0], [0.7, -0.42, -0.7], [0, -0.42, -1], [-0.7, -0.42, -0.7], [-1, -0.42, 0], [-0.7, -0.42, 0.7]], "out": 0.05, "r": 0.085, "w": 0.13, "c": "main" },
+      { "p": "blob", "on": [0.42, -0.5, 0.9], "at": [0, 0.1, 0.2], "s": [0.12, 0.05, 0.26], "c": "main" },
+      { "p": "blob", "on": [0.42, -0.5, 0.9], "at": [0, 0.1, 0.36], "s": [0.125, 0.055, 0.04], "c": "second" } ] },
+    "bell": { "label": "Bell collar", "group": "neck", "wear": true, "colors": ["#e63946", "#ffc93c"], "prims": [
+      { "p": "tube", "closed": true, "surf": [[0, -0.46, 1], [0.7, -0.46, 0.7], [1, -0.46, 0], [0.7, -0.46, -0.7], [0, -0.46, -1], [-0.7, -0.46, -0.7], [-1, -0.46, 0], [-0.7, -0.46, 0.7]], "out": 0.015, "r": 0.035, "w": 0.06, "c": "main" },
+      { "p": "blob", "on": [0, -0.5, 1], "at": [0, 0.09, 0.06], "s": 0.1, "c": "second", "f": "gloss" },
+      { "p": "blob", "on": [0, -0.5, 1], "at": [0, 0.17, 0.09], "s": [0.022, 0.02, 0.022], "c": "#4a3728" } ] },
+    "bow": { "label": "Ribbon", "group": "pin", "at": [34, 50], "seat": 0, "colors": ["#ff5d8f", "#d93a6e"], "prims": [
+      { "p": "blob", "b": { "taper": 0.4 }, "at": [0.18, 0.06, 0], "rot": [0, 90, 80], "s": [0.15, 0.18, 0.08], "c": "main" },
+      { "p": "blob", "b": { "taper": 0.4 }, "at": [-0.18, 0.06, 0], "rot": [0, 90, -80], "s": [0.15, 0.18, 0.08], "c": "main" },
+      { "p": "blob", "at": [0, 0.07, 0], "s": [0.07, 0.07, 0.085], "c": "second" } ] },
+    "flower": { "label": "Flower", "group": "pin", "at": [38, 46], "seat": 0, "colors": ["#ffffff", "#ffc93c"], "prims": [
+      { "p": "blob", "b": { "petals": 6, "petal": 0.26, "phase": 90, "puff": true }, "at": [0, 0.04, 0], "rot": [-90, 0, 0], "s": [0.21, 0.21, 0.06], "c": "main" },
+      { "p": "blob", "at": [0, 0.09, 0], "s": [0.075, 0.05, 0.075], "c": "second" } ] },
+    "star": { "label": "Star", "group": "pin", "at": [36, 44], "seat": 0, "finish": "gloss", "colors": ["#ffd84d", "#ffd84d"], "prims": [
+      { "p": "blob", "b": { "petals": 5, "petal": 0.27, "phase": 90 }, "at": [0, 0.04, 0], "rot": [-90, 0, 0], "s": [0.2, 0.2, 0.09], "c": "main" } ] },
+    "heart": { "label": "Heart", "group": "pin", "at": [36, 42], "seat": 0, "finish": "gloss", "colors": ["#ff4d6d", "#ff4d6d"], "prims": [
+      { "p": "blob", "b": { "heart": 0.7 }, "at": [0, 0.04, 0], "rot": [-90, 0, 0], "s": [0.17, 0.16, 0.09], "c": "main" } ] },
+    "bandage": { "label": "Bandage", "group": "pin", "at": [-34, 34], "seat": 0, "colors": ["#ffd9b8", "#f0b98d"], "prims": [
+      { "p": "blob", "b": { "n": 4 }, "rot": [0, 32, 0], "at": [0, 0.005, 0], "s": [0.19, 0.035, 0.07], "c": "main" },
+      { "p": "blob", "b": { "n": 5 }, "rot": [0, 32, 0], "at": [0, 0.012, 0], "s": [0.065, 0.036, 0.062], "c": "second" } ] },
+    "wings": { "label": "Wings", "group": "back", "at": [122, 16], "seat": 0, "mirror": true, "colors": ["#ffffff", "#dfe7fd"], "prims": [
+      { "p": "blob", "at": [-0.04, 0.36, 0.06], "rot": [0, 0, 30], "s": [0.19, 0.5, 0.07], "c": "main" },
+      { "p": "blob", "at": [0.12, 0.2, 0.05], "rot": [0, 0, 4], "s": [0.14, 0.33, 0.065], "c": "second" },
+      { "p": "blob", "at": [0.2, 0.12, 0.04], "rot": [0, 0, -22], "s": [0.11, 0.24, 0.06], "c": "main" } ] },
+    "balloon": { "label": "Balloon", "group": "hand", "at": [82, -4], "seat": 0, "upright": true, "colors": ["#ff5d8f", "#8d99ae"], "prims": [
+      { "p": "tube", "pts": [[0.14, -0.05, 0.04], [0.2, 0.3, 0.02], [0.26, 0.62, 0]], "r": 0.012, "c": "second" },
+      { "p": "blob", "b": { "taper": -0.12 }, "at": [0.3, 0.94, 0], "s": [0.27, 0.32, 0.27], "c": "main", "f": "gloss" } ] },
+    "ball":  { "label": "Ball",  "group": "shape", "at": [40, 40], "seat": 0, "colors": ["#4cc9f0", "#4cc9f0"], "prims": [ { "p": "blob", "at": [0, 0.12, 0], "s": 0.17, "c": "main" } ] },
+    "cube":  { "label": "Cube",  "group": "shape", "at": [40, 40], "seat": 0, "colors": ["#f9844a", "#f9844a"], "prims": [ { "p": "blob", "b": { "n": 7 }, "at": [0, 0.11, 0], "s": 0.145, "c": "main" } ] },
+    "cone":  { "label": "Cone",  "group": "shape", "at": [40, 40], "seat": 0, "colors": ["#90be6d", "#90be6d"], "prims": [ { "p": "lathe", "pts": [[0, -0.03], [0.17, -0.03], [0.02, 0.36], [0, 0.36]], "round": 0.03, "c": "main" } ] },
+    "ring":  { "label": "Ring",  "group": "shape", "at": [40, 40], "seat": 0, "colors": ["#f8961e", "#f8961e"], "prims": [ { "p": "torus", "R": 0.16, "r": 0.055, "at": [0, 0.04, 0], "c": "main" } ] },
+    "drop":  { "label": "Drop",  "group": "shape", "at": [40, 40], "seat": 0, "colors": ["#4895ef", "#4895ef"], "prims": [ { "p": "blob", "b": { "tip": 0.9, "tipPow": 6 }, "at": [0, 0.1, 0], "s": 0.14, "c": "main", "f": "gloss" } ] },
+    "gem":   { "label": "Pill",  "group": "shape", "at": [40, 40], "seat": 0, "colors": ["#b388eb", "#b388eb"], "prims": [ { "p": "tube", "pts": [[-0.12, 0.08, 0], [0.12, 0.08, 0]], "r": 0.085, "c": "main", "f": "gloss" } ] }
+  },
+  "groups": { "head": "Hats", "ears": "Ears", "face": "Glasses", "neck": "Neck", "pin": "Pins", "back": "Back", "hand": "Held", "shape": "Shapes" },
+  "palettes": [
+    { "body": "#8fd3ff", "body2": "#ffffff", "accent": "#ff7a59", "accent2": "#ffd166", "sky": "#fdebd3", "sky2": "#ffd6ba" },
+    { "body": "#b8e986", "body2": "#f4ffe0", "accent": "#ff5d8f", "accent2": "#ffd84d", "sky": "#e3f6ff", "sky2": "#bfe6ff" },
+    { "body": "#ffd166", "body2": "#fff3cf", "accent": "#3a86ff", "accent2": "#ff6b6b", "sky": "#d7f3ee", "sky2": "#a8e0d6" },
+    { "body": "#c9b6ff", "body2": "#f4eeff", "accent": "#ffb703", "accent2": "#fb6f92", "sky": "#fff0f5", "sky2": "#ffd3e0" },
+    { "body": "#ff9e80", "body2": "#ffe3d8", "accent": "#2ec4b6", "accent2": "#ffe066", "sky": "#fff6dc", "sky2": "#ffe3a3" },
+    { "body": "#7ce0c3", "body2": "#e6fff7", "accent": "#7b5cff", "accent2": "#ffca3a", "sky": "#efe9ff", "sky2": "#d2c4ff" },
+    { "body": "#f7f3ee", "body2": "#ffd6ba", "accent": "#ef476f", "accent2": "#118ab2", "sky": "#cfe8ff", "sky2": "#9fd0ff" },
+    { "body": "#6c7bff", "body2": "#d9deff", "accent": "#ffd166", "accent2": "#ff70a6", "sky": "#e9ecff", "sky2": "#c6ceff" },
+    { "body": "#ffb3c7", "body2": "#fff0f4", "accent": "#5f4bb6", "accent2": "#ffe066", "sky": "#e2f8e9", "sky2": "#b9ebc8" },
+    { "body": "#4a4e69", "body2": "#9a8c98", "accent": "#ffd166", "accent2": "#3ddc97", "sky": "#ffe5d9", "sky2": "#ffc8b0" },
+    { "body": "#ff8fab", "body2": "#ffe5ec", "accent": "#00b4d8", "accent2": "#ffd84d", "sky": "#fff7d6", "sky2": "#ffe89c" },
+    { "body": "#59c9a5", "body2": "#d8f7ec", "accent": "#ff6b6b", "accent2": "#fff1d6", "sky": "#ffeadb", "sky2": "#ffcfb3" },
+    { "body": "#e0aaff", "body2": "#fbf2ff", "accent": "#38b000", "accent2": "#ffb703", "sky": "#e6fbff", "sky2": "#b8f0fb" },
+    { "body": "#f4a261", "body2": "#ffe8d2", "accent": "#264653", "accent2": "#e9c46a", "sky": "#d9f2f0", "sky2": "#a9dcd7" }
+  ]
+}

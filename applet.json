@@ -1,0 +1,1271 @@
+{
+  "schemaVersion": 2,
+  "id": "@rightplace/avatar-maker",
+  "version": "0.1.0",
+  "package": {
+    "sdkVersion": "^0.1.0",
+    "minHostVersion": "1.0.0-rc.20",
+    "publisher": {
+      "name": "RightPlace"
+    },
+    "requiresPlatformApi": {
+      "methods": 1
+    }
+  },
+  "runtime": "portable",
+  "portable": {
+    "profile": "portable-wasm-v1",
+    "methodsEntry": "dist/methods.wasm"
+  },
+  "name": "Avatar Maker",
+  "author": "RightPlace Team",
+  "icon": "Smile",
+  "color": "#f472b6",
+  "category": "Visual & Design",
+  "description": "Make round little 3D characters, dress them, turn them and save them as pictures, or give each of your agents a face.",
+  "agent_instruction": "One Resource is one folder of avatars. An avatar is a look (JSON): shape, colours, face, objects and angle. makeAgentFace gives an agent (you, unless agentId names another) a face of its own and returns a small picture file; set it with the returned `rprp connections picture` command. createAvatar and updateAvatar take only what should differ. listParts names every part. exportImage writes a PNG or JPEG and returns its path.",
+  "maturity": "alpha",
+  "published": true,
+  "defaultTabType": "rightplace.avatar-maker.studio",
+  "resourceTypes": [
+    "rightplace.avatar-maker.studio"
+  ],
+  "folderTemplate": "rightplace/avatar-maker/{slug}",
+  "tabs": [
+    {
+      "id": "content",
+      "label": "Avatars"
+    },
+    {
+      "id": "agent"
+    },
+    {
+      "id": "settings"
+    }
+  ],
+  "features": [
+    "keep-alive"
+  ],
+  "scopes": [
+    "resources:read",
+    "resources:write",
+    "projects:read",
+    "fs:local:read",
+    "fs:local:write",
+    "native:capabilities",
+    "applet:state",
+    "places:write"
+  ],
+  "outboundUrl": [],
+  "nativeCapabilities": {
+    "resourceFileRoots": [
+      {
+        "id": "avatar-files",
+        "resourceType": "rightplace.avatar-maker.studio",
+        "projectRelativePointer": "/folderPath",
+        "projectRelativeFallback": "rightplace/avatar-maker/{resourceId}",
+        "rights": [
+          "read",
+          "write"
+        ]
+      }
+    ]
+  },
+  "addForm": {
+    "fields": [
+      {
+        "id": "name-env",
+        "type": "rp-name-env",
+        "key": "_meta",
+        "label": ""
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "make",
+      "label": "Avatars"
+    },
+    {
+      "id": "picture",
+      "label": "Pictures"
+    },
+    {
+      "id": "agents",
+      "label": "Agents"
+    },
+    {
+      "id": "meta",
+      "label": "About"
+    }
+  ],
+  "methods": [
+    {
+      "name": "@rightplace/avatar-maker.health",
+      "category": "meta",
+      "permission": "resources:read",
+      "defaultEnabled": true,
+      "description": "Say that the Applet's methods run.",
+      "handler": "backend",
+      "scope": "global",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only"
+      ]
+    },
+    {
+      "name": "@rightplace/avatar-maker.getResourceContext",
+      "category": "meta",
+      "permission": "resources:read",
+      "defaultEnabled": true,
+      "description": "The avatars of this folder, in short.",
+      "handler": "backend",
+      "scope": "resource",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "projectId": {
+            "type": "string"
+          },
+          "folderPath": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only"
+      ]
+    },
+    {
+      "name": "@rightplace/avatar-maker.listParts",
+      "category": "make",
+      "permission": "resources:read",
+      "defaultEnabled": true,
+      "description": "Every shape, face, pattern and object an avatar can have.",
+      "handler": "backend",
+      "scope": "global",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only"
+      ]
+    },
+    {
+      "name": "@rightplace/avatar-maker.randomLook",
+      "category": "make",
+      "permission": "resources:read",
+      "defaultEnabled": true,
+      "description": "Throw the dice for a look without keeping it.",
+      "handler": "backend",
+      "scope": "global",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "seed": {
+            "type": "string",
+            "description": "The same seed gives the same look"
+          }
+        },
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only"
+      ]
+    },
+    {
+      "name": "@rightplace/avatar-maker.listAvatars",
+      "category": "make",
+      "permission": "resources:read",
+      "defaultEnabled": true,
+      "description": "List the avatars of this folder.",
+      "handler": "backend",
+      "scope": "resource",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "withLook": {
+            "type": "boolean",
+            "description": "Also what each is made of"
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only"
+      ]
+    },
+    {
+      "name": "@rightplace/avatar-maker.getAvatar",
+      "category": "make",
+      "permission": "resources:read",
+      "defaultEnabled": true,
+      "description": "See what one avatar is made of.",
+      "handler": "backend",
+      "scope": "resource",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "avatarId": {
+            "type": "string",
+            "description": "An id from listAvatars"
+          }
+        },
+        "required": [
+          "resourceId",
+          "avatarId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:getter",
+        "safety:read-only"
+      ]
+    },
+    {
+      "name": "@rightplace/avatar-maker.createAvatar",
+      "category": "make",
+      "permission": "resources:write",
+      "defaultEnabled": true,
+      "description": "Make a new avatar: a random one, with anything you ask for set.",
+      "handler": "backend",
+      "scope": "resource",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "Its name"
+          },
+          "seed": {
+            "type": "string",
+            "description": "The same seed gives the same avatar"
+          },
+          "look": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "object",
+                "properties": {
+                  "shape": {
+                    "type": "string",
+                    "description": "A body of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Main colour, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "The pattern's colour, such as #8fd3ff"
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "description": "A pattern of listParts"
+                  },
+                  "finish": {
+                    "type": "string",
+                    "description": "clay, gloss, pearl or toon"
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0.7,
+                    "maximum": 1.4,
+                    "description": "1 is the shape's own"
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 0.7,
+                    "maximum": 1.4,
+                    "description": "1 is the shape's own"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "eyes": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "Eyes of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "Iris of \"one\", such as #8fd3ff"
+                  },
+                  "size": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 1.8
+                  },
+                  "gap": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 1.7,
+                    "description": "How far apart"
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1,
+                    "description": "0 is the shape's own"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "mouth": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "A mouth of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  },
+                  "size": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 2
+                  }
+                },
+                "additionalProperties": false
+              },
+              "cheeks": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "blush, freckles or none"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "arms": {
+                "type": "string",
+                "description": "Arms of listParts"
+              },
+              "feet": {
+                "type": "string",
+                "description": "Feet of listParts"
+              },
+              "objects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Leave out for a new object"
+                    },
+                    "part": {
+                      "type": "string",
+                      "description": "An object of listParts, such as beanie"
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Main colour or \"body\", such as #8fd3ff"
+                    },
+                    "color2": {
+                      "type": "string",
+                      "description": "Second colour or \"body\", such as #8fd3ff"
+                    },
+                    "size": {
+                      "type": "number",
+                      "minimum": 0.3,
+                      "maximum": 2.5,
+                      "description": "1 is its own size"
+                    },
+                    "spin": {
+                      "type": "number",
+                      "description": "Degrees about its own axis"
+                    },
+                    "at": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "Where on the body, in degrees: [around, up]. [0,0] is the front, [90,0] the right of the picture, [0,90] the top. Worn things such as glasses ignore it."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 24,
+                "description": "Replaces every object. To add or remove one, use addObjects and removeObjects of updateAvatar."
+              },
+              "background": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "none, plain or fade"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Top, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "Bottom, such as #8fd3ff"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "view": {
+                "type": "object",
+                "properties": {
+                  "turn": {
+                    "type": "number",
+                    "description": "Degrees to the side; 0 looks straight ahead"
+                  },
+                  "tilt": {
+                    "type": "number",
+                    "minimum": -80,
+                    "maximum": 80,
+                    "description": "Degrees from above"
+                  },
+                  "zoom": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 3,
+                    "description": "1 shows the whole avatar"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "description": "Only what should differ; the rest stays"
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ]
+    },
+    {
+      "name": "@rightplace/avatar-maker.updateAvatar",
+      "category": "make",
+      "permission": "resources:write",
+      "defaultEnabled": true,
+      "description": "Change an avatar: colours, face, objects, angle or name.",
+      "handler": "backend",
+      "scope": "resource",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "avatarId": {
+            "type": "string",
+            "description": "An id from listAvatars"
+          },
+          "name": {
+            "type": "string",
+            "description": "A new name"
+          },
+          "look": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "object",
+                "properties": {
+                  "shape": {
+                    "type": "string",
+                    "description": "A body of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Main colour, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "The pattern's colour, such as #8fd3ff"
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "description": "A pattern of listParts"
+                  },
+                  "finish": {
+                    "type": "string",
+                    "description": "clay, gloss, pearl or toon"
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0.7,
+                    "maximum": 1.4,
+                    "description": "1 is the shape's own"
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 0.7,
+                    "maximum": 1.4,
+                    "description": "1 is the shape's own"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "eyes": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "Eyes of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "Iris of \"one\", such as #8fd3ff"
+                  },
+                  "size": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 1.8
+                  },
+                  "gap": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 1.7,
+                    "description": "How far apart"
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1,
+                    "description": "0 is the shape's own"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "mouth": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "A mouth of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  },
+                  "size": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 2
+                  }
+                },
+                "additionalProperties": false
+              },
+              "cheeks": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "blush, freckles or none"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "arms": {
+                "type": "string",
+                "description": "Arms of listParts"
+              },
+              "feet": {
+                "type": "string",
+                "description": "Feet of listParts"
+              },
+              "objects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Leave out for a new object"
+                    },
+                    "part": {
+                      "type": "string",
+                      "description": "An object of listParts, such as beanie"
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Main colour or \"body\", such as #8fd3ff"
+                    },
+                    "color2": {
+                      "type": "string",
+                      "description": "Second colour or \"body\", such as #8fd3ff"
+                    },
+                    "size": {
+                      "type": "number",
+                      "minimum": 0.3,
+                      "maximum": 2.5,
+                      "description": "1 is its own size"
+                    },
+                    "spin": {
+                      "type": "number",
+                      "description": "Degrees about its own axis"
+                    },
+                    "at": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "Where on the body, in degrees: [around, up]. [0,0] is the front, [90,0] the right of the picture, [0,90] the top. Worn things such as glasses ignore it."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 24,
+                "description": "Replaces every object. To add or remove one, use addObjects and removeObjects of updateAvatar."
+              },
+              "background": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "none, plain or fade"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Top, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "Bottom, such as #8fd3ff"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "view": {
+                "type": "object",
+                "properties": {
+                  "turn": {
+                    "type": "number",
+                    "description": "Degrees to the side; 0 looks straight ahead"
+                  },
+                  "tilt": {
+                    "type": "number",
+                    "minimum": -80,
+                    "maximum": 80,
+                    "description": "Degrees from above"
+                  },
+                  "zoom": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 3,
+                    "description": "1 shows the whole avatar"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "description": "Only what should differ; the rest stays"
+          },
+          "addObjects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Leave out for a new object"
+                },
+                "part": {
+                  "type": "string",
+                  "description": "An object of listParts, such as beanie"
+                },
+                "color": {
+                  "type": "string",
+                  "description": "Main colour or \"body\", such as #8fd3ff"
+                },
+                "color2": {
+                  "type": "string",
+                  "description": "Second colour or \"body\", such as #8fd3ff"
+                },
+                "size": {
+                  "type": "number",
+                  "minimum": 0.3,
+                  "maximum": 2.5,
+                  "description": "1 is its own size"
+                },
+                "spin": {
+                  "type": "number",
+                  "description": "Degrees about its own axis"
+                },
+                "at": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "description": "Where on the body, in degrees: [around, up]. [0,0] is the front, [90,0] the right of the picture, [0,90] the top. Worn things such as glasses ignore it."
+                }
+              },
+              "additionalProperties": false
+            },
+            "maxItems": 24
+          },
+          "removeObjects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Object ids or part names"
+          }
+        },
+        "required": [
+          "resourceId",
+          "avatarId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ]
+    },
+    {
+      "name": "@rightplace/avatar-maker.deleteAvatar",
+      "category": "make",
+      "permission": "resources:write",
+      "defaultEnabled": true,
+      "description": "Move an avatar to the Trash.",
+      "handler": "backend",
+      "scope": "resource",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "avatarId": {
+            "type": "string",
+            "description": "An id from listAvatars"
+          }
+        },
+        "required": [
+          "resourceId",
+          "avatarId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ]
+    },
+    {
+      "name": "@rightplace/avatar-maker.exportImage",
+      "category": "picture",
+      "permission": "resources:write",
+      "defaultEnabled": true,
+      "description": "Draw an avatar to a picture file, from any angle, and get its path.",
+      "handler": "backend",
+      "scope": "resource",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "avatarId": {
+            "type": "string",
+            "description": "An id from listAvatars"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 32,
+            "maximum": 2048,
+            "description": "Pixels; 1024 unless given"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "jpeg"
+            ]
+          },
+          "transparent": {
+            "type": "boolean",
+            "description": "Leave the background out (png)"
+          },
+          "view": {
+            "type": "object",
+            "properties": {
+              "turn": {
+                "type": "number",
+                "description": "Degrees to the side; 0 looks straight ahead"
+              },
+              "tilt": {
+                "type": "number",
+                "minimum": -80,
+                "maximum": 80,
+                "description": "Degrees from above"
+              },
+              "zoom": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 3,
+                "description": "1 shows the whole avatar"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "resourceId",
+          "avatarId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ],
+      "timeoutMs": 120000
+    },
+    {
+      "name": "@rightplace/avatar-maker.saveImageAs",
+      "category": "picture",
+      "permission": "resources:write",
+      "defaultEnabled": true,
+      "description": "Draw an avatar and ask the person where to save it.",
+      "handler": "backend",
+      "scope": "resource",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "avatarId": {
+            "type": "string",
+            "description": "An id from listAvatars"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 32,
+            "maximum": 2048,
+            "description": "Pixels; 1024 unless given"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "jpeg"
+            ]
+          },
+          "transparent": {
+            "type": "boolean",
+            "description": "Leave the background out (png)"
+          },
+          "view": {
+            "type": "object",
+            "properties": {
+              "turn": {
+                "type": "number",
+                "description": "Degrees to the side; 0 looks straight ahead"
+              },
+              "tilt": {
+                "type": "number",
+                "minimum": -80,
+                "maximum": 80,
+                "description": "Degrees from above"
+              },
+              "zoom": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 3,
+                "description": "1 shows the whole avatar"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "resourceId",
+          "avatarId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ],
+      "timeoutMs": 120000
+    },
+    {
+      "name": "@rightplace/avatar-maker.makeAgentFace",
+      "category": "agents",
+      "permission": "resources:write",
+      "defaultEnabled": true,
+      "description": "Make an agent a face of its own, ready to be set as its picture.",
+      "handler": "backend",
+      "scope": "resource",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "agentId": {
+            "type": "string",
+            "description": "Whose face: an id from `rprp connections agents --json`. Leave out for yourself."
+          },
+          "name": {
+            "type": "string",
+            "description": "The avatar's name"
+          },
+          "again": {
+            "type": "boolean",
+            "description": "Throw the dice once more instead of keeping the face it has"
+          },
+          "look": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "object",
+                "properties": {
+                  "shape": {
+                    "type": "string",
+                    "description": "A body of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Main colour, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "The pattern's colour, such as #8fd3ff"
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "description": "A pattern of listParts"
+                  },
+                  "finish": {
+                    "type": "string",
+                    "description": "clay, gloss, pearl or toon"
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0.7,
+                    "maximum": 1.4,
+                    "description": "1 is the shape's own"
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 0.7,
+                    "maximum": 1.4,
+                    "description": "1 is the shape's own"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "eyes": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "Eyes of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "Iris of \"one\", such as #8fd3ff"
+                  },
+                  "size": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 1.8
+                  },
+                  "gap": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 1.7,
+                    "description": "How far apart"
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1,
+                    "description": "0 is the shape's own"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "mouth": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "A mouth of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  },
+                  "size": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 2
+                  }
+                },
+                "additionalProperties": false
+              },
+              "cheeks": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "blush, freckles or none"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "arms": {
+                "type": "string",
+                "description": "Arms of listParts"
+              },
+              "feet": {
+                "type": "string",
+                "description": "Feet of listParts"
+              },
+              "objects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Leave out for a new object"
+                    },
+                    "part": {
+                      "type": "string",
+                      "description": "An object of listParts, such as beanie"
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Main colour or \"body\", such as #8fd3ff"
+                    },
+                    "color2": {
+                      "type": "string",
+                      "description": "Second colour or \"body\", such as #8fd3ff"
+                    },
+                    "size": {
+                      "type": "number",
+                      "minimum": 0.3,
+                      "maximum": 2.5,
+                      "description": "1 is its own size"
+                    },
+                    "spin": {
+                      "type": "number",
+                      "description": "Degrees about its own axis"
+                    },
+                    "at": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "Where on the body, in degrees: [around, up]. [0,0] is the front, [90,0] the right of the picture, [0,90] the top. Worn things such as glasses ignore it."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 24,
+                "description": "Replaces every object. To add or remove one, use addObjects and removeObjects of updateAvatar."
+              },
+              "background": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "none, plain or fade"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Top, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "Bottom, such as #8fd3ff"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "view": {
+                "type": "object",
+                "properties": {
+                  "turn": {
+                    "type": "number",
+                    "description": "Degrees to the side; 0 looks straight ahead"
+                  },
+                  "tilt": {
+                    "type": "number",
+                    "minimum": -80,
+                    "maximum": 80,
+                    "description": "Degrees from above"
+                  },
+                  "zoom": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 3,
+                    "description": "1 shows the whole avatar"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "description": "Only what should differ; the rest stays"
+          }
+        },
+        "required": [
+          "resourceId"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ],
+      "timeoutMs": 120000
+    }
+  ],
+  "tools": [
+    "@rightplace/avatar-maker.listParts",
+    "@rightplace/avatar-maker.randomLook",
+    "@rightplace/avatar-maker.listAvatars",
+    "@rightplace/avatar-maker.getAvatar",
+    "@rightplace/avatar-maker.createAvatar",
+    "@rightplace/avatar-maker.updateAvatar",
+    "@rightplace/avatar-maker.deleteAvatar",
+    "@rightplace/avatar-maker.exportImage",
+    "@rightplace/avatar-maker.makeAgentFace"
+  ],
+  "skills": [
+    {
+      "id": "give-an-agent-a-face",
+      "title": "Give an agent a face",
+      "description": "Makes a random 3D character and sets it as an agent's picture. Use for \"give yourself an avatar\", \"make a face for each of my agents\", \"I want another profile picture for this agent\".",
+      "path": "skills/give-an-agent-a-face.md",
+      "requires": [
+        {
+          "method": "@rightplace/avatar-maker.makeAgentFace",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "make-an-avatar",
+      "title": "Make or change a 3D avatar and save it as a picture",
+      "description": "Builds a cute round 3D character from a description, dresses it, turns it and exports a PNG. Use for \"make a blue mascot with a beanie\", \"turn it to the side and export it\", \"put sunglasses on Mochi\".",
+      "path": "skills/make-an-avatar.md",
+      "requires": [
+        {
+          "method": "@rightplace/avatar-maker.createAvatar",
+          "critical": true
+        },
+        {
+          "method": "@rightplace/avatar-maker.updateAvatar",
+          "critical": true
+        },
+        {
+          "method": "@rightplace/avatar-maker.exportImage",
+          "critical": true
+        },
+        {
+          "method": "@rightplace/avatar-maker.listParts",
+          "critical": false
+        }
+      ]
+    }
+  ],
+  "events": {
+    "publishes": [],
+    "subscribes": []
+  },
+  "frontend": {
+    "entry": "dist/index.js",
+    "mount": "mount",
+    "iframe": true
+  }
+}
