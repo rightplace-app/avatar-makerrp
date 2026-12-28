@@ -29,6 +29,11 @@ Shapes are plain round forms and must not be made to look like a known character
 avatars avoid the usual traps: feet and arms always have the body's own colour, and eyes are round,
 never tall ovals.
 
+## Licences
+
+Apache-2.0. The page includes [three.js](https://threejs.org) (MIT, `licenses/three-MIT.txt`; its
+text is also in the package).
+
 ## Develop
 
 Independent product root of this repository, in the in-app layout.
