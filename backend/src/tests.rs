@@ -101,6 +101,35 @@ fn an_agents_picture_is_a_small_jpeg() {
     }
 }
 
+/// Core ends a grant when the Applet is built again or updated: a call in flight opens the folder
+/// once more; a folder that stays closed is said with its own code, before anything is written.
+#[test]
+fn an_ended_folder_grant_is_renewed_once() {
+    use rp_applet_guest::testing;
+    use std::{cell::RefCell, rc::Rc};
+    let seen = Rc::new(RefCell::new(Vec::<String>::new()));
+    let (log, opens) = (seen.clone(), RefCell::new(0));
+    testing::set_op_handler(move |name, params| {
+        log.borrow_mut().push(name.to_owned());
+        match name {
+            "localFs.openResourceRoot" => {
+                *opens.borrow_mut() += 1;
+                Ok(json!({ "rootGrantId": format!("grant-{}", opens.borrow()) }))
+            }
+            _ if params["rootGrantId"] == "grant-1" => Err(("stale_context".into(), "resource root grant is stale".into())),
+            _ => Ok(json!(false)),
+        }
+    });
+    let ctx = rp_applet_guest::Ctx { applet_id: "@rightplace/avatar-maker".into(), resource_id: Some("r".into()) };
+    assert_eq!(crate::list_avatars(&ctx, json!({ "resourceId": "r" })).unwrap(), json!([]));
+    assert_eq!(*seen.borrow(), ["localFs.openResourceRoot", "localFs.resourceRoot.exists", "localFs.openResourceRoot", "localFs.resourceRoot.exists"]);
+
+    testing::set_op_handler(|_, _| Err(("stale_context".into(), "resource root grant is stale".into())));
+    let error = crate::list_avatars(&ctx, json!({ "resourceId": "r" })).unwrap_err();
+    assert_eq!(error.code.as_deref(), Some("folder_not_open"));
+    assert!(error.message.contains("resource root grant is stale"), "{}", error.message);
+}
+
 /// Contact sheets to look at: `SHEET=<folder> cargo test --release sheet`.
 #[test]
 fn sheet() {

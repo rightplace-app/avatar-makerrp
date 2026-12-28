@@ -2,32 +2,50 @@
 
 use rp_applet_guest::{Ctx, MethodError};
 use serde_json::{json, Value};
+use std::cell::RefCell;
 
 pub type R = Result<Value, MethodError>;
 
 /// `localFs.appendBytes` takes a JSON number per byte: small pieces keep the memory low.
 const WRITE_CHUNK: usize = 64 * 1024;
 
+/// The code of every refusal to open the folder. The page waits, tries again and says what is
+/// wrong (`page/lib/folder.ts`); nothing has been read or written yet when a method answers it.
+pub const NOT_OPEN: &str = "folder_not_open";
+
+/// The folder, opened for this one call. A grant is never kept for the next call: RightPlace gives
+/// a new one when the Applet is updated, built again or moved.
 pub struct Root<'a> {
     pub ctx: &'a Ctx,
-    grant: String,
+    grant: RefCell<String>,
 }
 
 impl<'a> Root<'a> {
     pub fn open(ctx: &'a Ctx) -> Result<Self, MethodError> {
-        let opened = ctx.op("localFs.openResourceRoot", json!({ "profileId": "avatar-files" }))?;
-        let grant = opened["rootGrantId"].as_str().ok_or_else(|| MethodError::new("The avatars' folder is unavailable."))?.to_owned();
-        Ok(Self { ctx, grant })
+        Ok(Self { ctx, grant: RefCell::new(open(ctx)?) })
     }
 
     fn call(&self, operation: &str, path: &str, extra: Value) -> R {
-        let mut params = json!({ "rootGrantId": self.grant, "path": path });
-        if let Value::Object(fields) = extra {
-            for (key, value) in fields {
-                params[key] = value;
+        let name = format!("localFs.resourceRoot.{operation}");
+        let params = || {
+            let mut params = json!({ "rootGrantId": *self.grant.borrow(), "path": path });
+            if let Value::Object(fields) = &extra {
+                for (key, value) in fields {
+                    params[key] = value.clone();
+                }
             }
+            params
+        };
+        match self.ctx.op(&name, params()) {
+            // The grant ended between two steps: open the folder again, once, and go on. Every
+            // operation here can be done twice.
+            Err(error) if error.code == "stale_context" => {
+                let renewed = open(self.ctx)?;
+                self.grant.replace(renewed);
+                Ok(self.ctx.op(&name, params())?)
+            }
+            answer => Ok(answer?),
         }
-        Ok(self.ctx.op(&format!("localFs.resourceRoot.{operation}"), params)?)
     }
 
     pub fn exists(&self, path: &str) -> Result<bool, MethodError> {
@@ -83,6 +101,13 @@ impl<'a> Root<'a> {
             .filter_map(|entry| entry["name"].as_str().map(str::to_owned))
             .collect())
     }
+}
+
+fn open(ctx: &Ctx) -> Result<String, MethodError> {
+    let opened = ctx
+        .op("localFs.openResourceRoot", json!({ "profileId": "avatar-files" }))
+        .map_err(|error| MethodError::coded(NOT_OPEN, format!("RightPlace did not open the avatars' folder: {}", error.message)))?;
+    opened["rootGrantId"].as_str().map(str::to_owned).ok_or_else(|| MethodError::coded(NOT_OPEN, "RightPlace did not open the avatars' folder."))
 }
 
 /// Write a whole file through a lease this call holds; the target changes only at the commit.

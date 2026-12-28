@@ -21,12 +21,12 @@
 .avm-stage__canvas:active { cursor: grabbing; }
 .avm-stage__canvas--clear { background: repeating-conic-gradient(color-mix(in srgb, var(--foreground) 5%, transparent) 0 25%, transparent 0 50%) 0 0 / 24px 24px; }
 .avm-stage__angles { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; flex: none; }
-.avm-panel { width: 312px; flex: none; display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--border); background: var(--card); color: var(--card-foreground); padding-top: 10px; }
+.avm-panel { position: relative; max-width: calc(100% - 180px); flex: none; display: flex; flex-direction: column; min-height: 0; border-left: 1px solid var(--border); background: var(--card); color: var(--card-foreground); padding-top: 10px; }
 .avm-panel__tabs { padding: 0 12px; flex: none; }
 .avm-panel__scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 12px 40px; display: flex; flex-direction: column; gap: 20px; }
 .avm-group { display: flex; flex-direction: column; gap: 10px; }
 .avm-group__label { font-weight: 600; margin: 0; }
-.avm-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.avm-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 6px; }
 .avm-tile { aspect-ratio: 1; padding: 2px; border-radius: 10px; border: 1px solid transparent; background: var(--muted); overflow: hidden; }
 .avm-tile img { width: 100%; height: 100%; display: block; }
 .avm-tile__wait { display: block; width: 100%; height: 100%; }
@@ -38,7 +38,7 @@
 .avm-field--row { flex-direction: row; align-items: center; }
 .avm-field--row .avm-field__label { width: 64px; flex: none; }
 .avm-field--row input { flex: 1; min-width: 0; accent-color: var(--primary); }
-.avm-swatches { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+.avm-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(26px, 1fr)); gap: 5px; }
 .avm-swatch { position: relative; aspect-ratio: 1; border-radius: 7px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 18%, transparent); cursor: pointer; }
 .avm-swatch--active { outline: 2px solid var(--primary); outline-offset: 1px; }
 .avm-swatch--body { border-radius: 50%; }
@@ -52,4 +52,6 @@
 .avm-export { display: flex; flex-direction: column; gap: 12px; }
 .avm-export__picture { width: 200px; height: 200px; align-self: center; border-radius: 14px; }
 .avm-check { display: flex; align-items: center; gap: 8px; }
-@media (max-width: 720px) { .avm-panel { width: 248px; } .avm-tiles { grid-template-columns: repeat(3, 1fr); } .avm-stage { padding: 8px; } }
+.avm-details { max-width: 420px; overflow-wrap: anywhere; }
+.avm-details summary { cursor: pointer; }
+@media (max-width: 720px) { .avm-stage { padding: 8px; } }

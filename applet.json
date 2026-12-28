@@ -53,7 +53,9 @@
     "fs:local:write",
     "native:capabilities",
     "applet:state",
-    "places:write"
+    "places:write",
+    "context_ids:create",
+    "clipboard:write"
   ],
   "outboundUrl": [],
   "nativeCapabilities": {
@@ -259,7 +261,7 @@
       "category": "make",
       "permission": "resources:write",
       "defaultEnabled": true,
-      "description": "Make a new avatar: a random one, with anything you ask for set.",
+      "description": "Make a new avatar: a random one or a copy of another, with anything you ask for set.",
       "handler": "backend",
       "scope": "resource",
       "paramsSchema": {
@@ -482,6 +484,10 @@
             },
             "additionalProperties": false,
             "description": "Only what should differ; the rest stays"
+          },
+          "from": {
+            "type": "string",
+            "description": "Start from this avatar (an id from listAvatars) instead of the dice: a copy, with look over it"
           }
         },
         "required": [
@@ -1253,6 +1259,26 @@
         },
         {
           "method": "@rightplace/avatar-maker.listParts",
+          "critical": false
+        }
+      ]
+    },
+    {
+      "id": "make-a-set-of-avatars",
+      "title": "Make a set of avatars that belong together",
+      "description": "Makes several 3D characters in one style, or one character in several versions. Use for \"faces for my whole team\", \"the same mascot happy, sleepy and surprised\", \"copy Mochi and change the colour\".",
+      "path": "skills/make-a-set-of-avatars.md",
+      "requires": [
+        {
+          "method": "@rightplace/avatar-maker.createAvatar",
+          "critical": true
+        },
+        {
+          "method": "@rightplace/avatar-maker.exportImage",
+          "critical": true
+        },
+        {
+          "method": "@rightplace/avatar-maker.makeAgentFace",
           "critical": false
         }
       ]

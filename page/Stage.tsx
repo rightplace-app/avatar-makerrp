@@ -15,8 +15,17 @@ const hold = (x: number, low: number, high: number) => Math.min(high, Math.max(l
 
 type Drag = { kind: "turn"; x: number; y: number; from: ViewOf; moved: boolean; over: string | null } | { kind: "object"; id: string; moved: boolean; from: { x: number; y: number } };
 
+interface StageProps {
+  look: Look;
+  edit: Edit;
+  picked: string | null;
+  onPick: (id: string | null) => void;
+  /** A right click on the avatar, and the object it was on. */
+  onMenu: (x: number, y: number, object: string | null) => void;
+}
+
 /** The avatar itself: drag to turn it, scroll to come closer, drag an object along the body. */
-export function Stage({ look, edit, picked, onPick }: { look: Look; edit: Edit; picked: string | null; onPick: (id: string | null) => void }) {
+export function Stage({ look, edit, picked, onPick, onMenu }: StageProps) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const view = useRef<AvatarView | null>(null);
@@ -108,7 +117,14 @@ export function Stage({ look, edit, picked, onPick }: { look: Look; edit: Edit; 
           ref={canvas}
           className={`avm-stage__canvas${look.background.style === "none" ? " avm-stage__canvas--clear" : ""}`}
           style={{ width: side, height: side, display: broken ? "none" : undefined }}
+          onContextMenu={(event) => {
+            event.preventDefault();
+            drag.current = null;
+            onMenu(event.clientX, event.clientY, objectOf(view.current?.pick(...place(event))?.owner));
+          }}
           onPointerDown={(event) => {
+            // The other buttons, and Control with the main one, open the menu.
+            if (event.button !== 0 || event.ctrlKey) return;
             event.currentTarget.setPointerCapture(event.pointerId);
             const over = objectOf(view.current?.pick(...place(event))?.owner);
             const object = over === null ? undefined : look.objects.find((o) => o.id === over);

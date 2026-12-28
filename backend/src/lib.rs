@@ -138,7 +138,12 @@ fn get_avatar(ctx: &Ctx, params: Value) -> R {
 
 fn create_avatar(ctx: &Ctx, params: Value) -> R {
     let seed = seed_of(&params);
-    let look = look::checked(&look::merged(&look::random(&seed)?, &params["look"].as_object().map_or_else(|| json!({}), |_| params["look"].clone())))?;
+    // A copy of another avatar, or a throw of the dice; what is asked for goes over it.
+    let base = match params["from"].as_str() {
+        Some(id) => load(&Root::open(ctx)?, id)?["look"].clone(),
+        None => look::random(&seed)?,
+    };
+    let look = look::checked(&look::merged(&base, &params["look"].as_object().map_or_else(|| json!({}), |_| params["look"].clone())))?;
     let name = name_or(&params, NAMES[seed.bytes().map(usize::from).sum::<usize>() % NAMES.len()]);
     let avatar = new_avatar(&name, &seed, look);
     change(ctx, &params, |root| save(root, &avatar))?;

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Button, Input, SegmentedToggle, useToast } from "@rightplace/ui";
+import { Button, Input, ResizeHandle, SegmentedToggle, useResize, useToast, type ContextMenuItem, type ContextMenuState } from "@rightplace/ui";
 import { useAppletUiState, type AppletCtx } from "@rightplace/applet-sdk/v2";
-import { Dices, Download, Redo2, Undo2 } from "lucide-react";
+import { Dices, Download, Redo2, Trash2, Undo2 } from "lucide-react";
 import { messageOf, type Api } from "./api.js";
 import { ExportModal } from "./ExportModal.js";
-import type { Avatar, Look } from "./lib/look.js";
+import { KIT, type Avatar, type Look } from "./lib/look.js";
 import { BackgroundPanel, BodyPanel, FacePanel, ObjectsPanel } from "./panels/panels.js";
 import { Stage } from "./Stage.js";
 
@@ -19,15 +19,23 @@ const PANELS: { value: Panel; label: string }[] = [
   { value: "background", label: "Scene" },
 ];
 const SAVE_AFTER_MS = 500;
+const SAVE_AGAIN_MS = 10_000;
+/** The panel starts at its smallest. */
+const PANEL_MIN = 312;
+const PANEL_MAX = 640;
 const ONE_STEP_MS = 700;
 
-export function Editor({ ctx, api, avatar }: { ctx: AppletCtx; api: Api; avatar: Avatar }) {
+interface EditorProps { ctx: AppletCtx; api: Api; avatar: Avatar; menuFor: (avatar: Avatar, more: ContextMenuItem[]) => ContextMenuItem[]; onMenu: (menu: ContextMenuState) => void }
+
+export function Editor({ ctx, api, avatar, menuFor, onMenu }: EditorProps) {
   const toast = useToast();
   const [look, setLook] = useState(avatar.look);
   const [name, setName] = useState(avatar.name);
   const [picked, setPicked] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
   const [panel, setPanel] = useAppletUiState<Panel>(ctx, `avatar-maker:${ctx.resourceId}:panel`, "body");
+  const [width, setWidth] = useAppletUiState(ctx, "avatar-maker:panel-width", PANEL_MIN);
+  const panelSize = useResize({ size: width, defaultSize: PANEL_MIN, min: PANEL_MIN, max: PANEL_MAX, edge: "left", onResizeEnd: setWidth });
   const [past, setPast] = useState<Look[]>([]);
   const [future, setFuture] = useState<Look[]>([]);
 
@@ -39,6 +47,7 @@ export function Editor({ ctx, api, avatar }: { ctx: AppletCtx; api: Api; avatar:
   const saving = useRef<Promise<void>>(Promise.resolve());
   const seen = useRef(avatar.updatedAt);
 
+  const flushRef = useRef<() => Promise<void>>(() => Promise.resolve());
   const flush = useCallback((): Promise<void> => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
@@ -49,8 +58,9 @@ export function Editor({ ctx, api, avatar }: { ctx: AppletCtx; api: Api; avatar:
         try {
           seen.current = Math.max(seen.current, (await api.update(avatar.id, change)).updatedAt);
         } catch (error) {
-          // Keep what was not saved: the next change, or leaving the page, tries it again.
+          // Keep what was not saved, and try it again: by itself, with the next change, or on leaving.
           waiting.current = { ...change, ...waiting.current };
+          timer.current ??= setTimeout(() => void flushRef.current(), SAVE_AGAIN_MS);
           toast({ title: "The avatar was not saved", message: messageOf(error), severity: "error" });
         }
       });
@@ -62,7 +72,6 @@ export function Editor({ ctx, api, avatar }: { ctx: AppletCtx; api: Api; avatar:
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => void flush(), SAVE_AFTER_MS);
   }, [flush]);
-  const flushRef = useRef(flush);
   flushRef.current = flush;
   useEffect(() => () => void flushRef.current(), []);
 
@@ -149,8 +158,19 @@ export function Editor({ ctx, api, avatar }: { ctx: AppletCtx; api: Api; avatar:
         <Button onClick={() => setExporting(true)}><Download /> Export…</Button>
       </header>
       <div className="avm-editor__body">
-        <Stage {...shown} />
-        <aside className="avm-panel" aria-label="What the avatar is made of">
+        <Stage
+          {...shown}
+          onMenu={(x, y, object) => onMenu({
+            x, y,
+            // What stands on the screen, also when its last change is still being saved.
+            items: menuFor({ ...avatar, name: name.trim() || avatar.name, look }, [
+              { label: "Export…", icon: Download, onAction: () => setExporting(true) },
+              ...(object ? [{ label: `Remove ${KIT.objects[look.objects.find((o) => o.id === object)?.part ?? ""]?.label.toLowerCase() ?? "object"}`, icon: Trash2, onAction: () => removeObject(object) }] : []),
+            ]),
+          })}
+        />
+        <aside className="avm-panel" style={{ width: panelSize.size }} aria-label="What the avatar is made of">
+          <ResizeHandle edge="left" {...panelSize.handleProps} />
           <div className="avm-panel__tabs"><SegmentedToggle full value={panel} onChange={setPanel} options={PANELS} aria-label="Part" /></div>
           <div className="avm-panel__scroll">
             {panel === "body" && <BodyPanel {...shown} />}

@@ -27,3 +27,5 @@ Makes one agent a 3D character of its own and sets it as the picture RightPlace 
 - For several agents call it once for each, then set each picture.
 - To take a picture away: `rprp connections picture <agent> --remove`.
 - Set the picture of another agent only when the person asked for it.
+- `folder_not_open` means that RightPlace has not opened the folder yet. Nothing was changed: make the
+  same call again after a few seconds.

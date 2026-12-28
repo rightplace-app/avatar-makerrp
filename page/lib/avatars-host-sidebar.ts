@@ -4,9 +4,9 @@
 import type { SidebarModel } from "@rightplace/applet-sdk/v2";
 import type { AvatarRow } from "./look.js";
 
-export interface SidebarInput { avatars: AvatarRow[] | null; openId: string | null; picture: (avatar: AvatarRow) => string | undefined }
+export interface SidebarInput { avatars: AvatarRow[] | null; failed: boolean; openId: string | null; picture: (avatar: AvatarRow) => string | undefined }
 
-export function buildAvatarsSidebarModel({ avatars, openId, picture }: SidebarInput): SidebarModel {
+export function buildAvatarsSidebarModel({ avatars, failed, openId, picture }: SidebarInput): SidebarModel {
   return {
     toolbar: { items: [{ type: "button", id: "newAvatar", icon: "Plus", label: "New avatar" }] },
     body: [
@@ -14,8 +14,8 @@ export function buildAvatarsSidebarModel({ avatars, openId, picture }: SidebarIn
         type: "section",
         id: "avatars",
         label: "Avatars",
-        loading: avatars === null,
-        emptyText: "No avatars yet.",
+        loading: avatars === null && !failed,
+        emptyText: avatars === null ? "Not read yet." : "No avatars yet.",
         content: {
           type: "list",
           id: "avatar-list",
