@@ -1,0 +1,21 @@
+{
+  "appletId": "@rightplace/avatar-maker",
+  "current": "0.1.0",
+  "packageId": "rightplace.avatar-maker",
+  "schema": 1,
+  "versions": {
+    "0.1.0": {
+      "commit": "341d4dd24196cffa1e7ba6e9e32a3d663db65e1f",
+      "crateSet": "1.93.0-4",
+      "file": "0.1.0/rightplace.avatar-maker-0.1.0.rpbundle.zip",
+      "kit": {
+        "digest": "5bd53a84584fd0ac79c523cbfe9fd50e647c4b2fc71161bfe7dbffa44e9c83a2",
+        "version": "0.1.0"
+      },
+      "minHostVersion": "1.0.0-rc.20",
+      "sha256": "bf6416047ed1b243f791fdb018ac238941c26a8349eb06f2c2f835ebe287a82c",
+      "signed": true,
+      "size": 436726
+    }
+  }
+}
