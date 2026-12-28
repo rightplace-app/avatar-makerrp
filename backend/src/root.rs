@@ -105,28 +105,11 @@ pub fn write_lease(ctx: &Ctx, begin: Value, bytes: &[u8]) -> Result<(), MethodEr
     written
 }
 
-/// The folder's full path: `folderPath` of the Resource, under its project's folder.
-pub fn full_path(ctx: &Ctx, resource_id: &str) -> Result<String, MethodError> {
+/// Where a file of the folder is: its project, and its path inside the project's folder. RightPlace
+/// tells an Applet no path of this computer; `rprp project get <projectId>` tells an agent the rest.
+pub fn place(ctx: &Ctx, resource_id: &str, path: &str) -> Result<(Value, String), MethodError> {
     let config = ctx.op("resource.getConfig", json!({ "resourceId": resource_id }))?;
-    let folder = config["folderPath"].as_str().filter(|f| !f.trim().is_empty()).ok_or_else(|| MethodError::new("This Avatar Maker has no folder."))?;
-    if folder.starts_with(['/', '\\']) || folder.as_bytes().get(1) == Some(&b':') {
-        return Ok(folder.to_owned());
-    }
+    let folder = config["folderPath"].as_str().map(|f| f.trim_end_matches(['/', '\\'])).filter(|f| !f.is_empty()).ok_or_else(|| MethodError::new("This Avatar Maker has no folder."))?;
     let resource = ctx.op("resources.get", json!({ "id": resource_id }))?;
-    let projects = ctx.op("projects.list", json!({}))?;
-    let project = projects
-        .as_array()
-        .into_iter()
-        .flatten()
-        .find(|p| p["id"] == resource["projectId"])
-        .and_then(|p| p["folderPath"].as_str())
-        .filter(|p| !p.is_empty())
-        .ok_or_else(|| MethodError::new("The project folder was not found."))?;
-    Ok(join(project, folder))
-}
-
-pub fn join(base: &str, relative: &str) -> String {
-    let windows = base.contains('\\') && !base.contains('/');
-    let relative = if windows { relative.replace('/', "\\") } else { relative.to_owned() };
-    format!("{}{}{relative}", base.trim_end_matches(['/', '\\']), if windows { '\\' } else { '/' })
+    Ok((resource["projectId"].clone(), format!("{folder}/{path}")))
 }

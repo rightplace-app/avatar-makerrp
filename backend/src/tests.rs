@@ -91,6 +91,16 @@ fn golden() {
     assert_eq!(std::fs::read_to_string(path).unwrap(), text, "run once with WRITE_GOLDEN=1 after a change of shapes");
 }
 
+#[test]
+fn an_agents_picture_is_a_small_jpeg() {
+    for i in 0..20 {
+        let look = look::random(&format!("agent {i}")).unwrap();
+        let jpeg = render::jpeg(&picture(&look, crate::FACE_SIZE), crate::FACE_SIZE, 92);
+        assert!(jpeg.starts_with(&[0xff, 0xd8, 0xff, 0xe0]) && jpeg.ends_with(&[0xff, 0xd9]));
+        assert!(jpeg.len() <= crate::FACE_BYTES, "{} bytes", jpeg.len());
+    }
+}
+
 /// Contact sheets to look at: `SHEET=<folder> cargo test --release sheet`.
 #[test]
 fn sheet() {
@@ -104,9 +114,9 @@ fn sheet() {
     sheets.push(("objects", names("objects").iter().map(|n| json!({ "objects": [{ "part": n }], "view": { "turn": -18 }, "background": ground })).collect()));
     sheets.push(("skins", names("patterns").iter().map(|n| json!({ "body": { "pattern": n, "color2": "#ff9e80" }, "background": ground })).chain(names("finishes").iter().map(|n| json!({ "body": { "finish": n }, "background": ground }))).collect()));
     for (name, looks) in sheets {
-        let (cell, across) = (200, 8);
-        let down = looks.len().div_ceil(across);
-        let mut all = vec![255u8; cell * across * cell * down * 4];
+        // A square sheet, as large as the most looks need.
+        let (cell, across) = (200usize, 8usize);
+        let mut all = vec![255u8; (cell * across).pow(2) * 4];
         for (i, look) in looks.iter().enumerate() {
             let rgba = picture(&look::checked(look).unwrap(), cell);
             for y in 0..cell {
@@ -114,7 +124,8 @@ fn sheet() {
                 all[to..to + cell * 4].copy_from_slice(&rgba[y * cell * 4..(y + 1) * cell * 4]);
             }
         }
-        let file = std::path::Path::new(&folder).join(format!("{name}.png"));
-        image::save_buffer(file, &all, (cell * across) as u32, (cell * down) as u32, image::ExtendedColorType::Rgba8).unwrap();
+        let file = std::path::Path::new(&folder).join(name);
+        std::fs::write(file.with_extension("png"), render::png(&all, cell * across).unwrap()).unwrap();
+        std::fs::write(file.with_extension("jpg"), render::jpeg(&all, cell * across, 92)).unwrap();
     }
 }

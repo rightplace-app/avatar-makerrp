@@ -34,7 +34,8 @@ headphones, scarf) always sit where they belong.
 
 `exportImage` with `avatarId`, `size` (32 to 2048), `format` (`png` or `jpeg`), `transparent`, and
 `view: { "turn": 35, "tilt": 8, "zoom": 1 }`. `turn` 0 looks straight ahead, 90 is the side, 180
-the back; `zoom` 1.6 is a close-up of the face. It returns the file's `path`; the avatar itself
-keeps its own angle. Look at the file before you say that it is right.
+the back; `zoom` 1.6 is a close-up of the face. It returns `projectId` and
+`path`, a path inside that project's folder (`folderPath` of `rprp project get <projectId>`); the
+avatar itself keeps its own angle. Look at the file before you say that it is right.
 
 For an agent's own profile picture use the skill "Give an agent a face".

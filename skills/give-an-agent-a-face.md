@@ -11,9 +11,10 @@ Makes one agent a 3D character of its own and sets it as the picture RightPlace 
 2. **Make the face.** Call `@rightplace/avatar-maker.makeAgentFace` with `{ "resourceId": "<id>" }`.
    Without `agentId` it is your own face. For another agent pass its `id` from
    `rprp connections agents --json` as `agentId`.
-3. **Set it.** The answer has `setPicture`, a command as a list of words:
-   `rprp connections picture <agent> <file>`. Run it. The picture shows at once wherever RightPlace
-   names the agent.
+3. **Set it.** The answer gives `projectId` and `picture`, a path inside that project's folder. The
+   folder is `folderPath` of `rprp project get <projectId>`. Put them together:
+   `rprp connections picture <agentId> "<folderPath>/<picture>"`. The picture shows at once wherever
+   RightPlace names the agent.
 
 ## Good to know
 

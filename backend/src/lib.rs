@@ -3,6 +3,7 @@
 //! a screen, so that an agent can make itself a face while no page is open.
 
 mod geom;
+mod jpeg;
 mod look;
 mod render;
 mod root;
@@ -202,7 +203,7 @@ fn pixels(look: &Value, size: usize) -> Vec<u8> {
 
 fn encoded(shot: &Shot) -> Result<Vec<u8>, MethodError> {
     let rgba = pixels(&shot.look, shot.size);
-    if shot.jpeg { render::jpeg(&rgba, shot.size, 92) } else { render::png(&rgba, shot.size) }
+    if shot.jpeg { Ok(render::jpeg(&rgba, shot.size, 92)) } else { render::png(&rgba, shot.size) }
 }
 
 /// A file name from an avatar's name: letters and digits of any script.
@@ -229,7 +230,8 @@ fn export_image(ctx: &Ctx, params: Value) -> R {
     let name = file_name(avatar["name"].as_str().unwrap_or_default());
     let path = format!("pictures/{name}-{}-{}.{}", &id[..id.len().min(4)], shot.size, if shot.jpeg { "jpg" } else { "png" });
     root.write_bytes(&path, &bytes)?;
-    Ok(json!({ "path": root::join(&root::full_path(ctx, &resource)?, &path), "size": shot.size, "bytes": bytes.len() }))
+    let (project, path) = root::place(ctx, &resource, &path)?;
+    Ok(json!({ "projectId": project, "path": path, "size": shot.size, "bytes": bytes.len() }))
 }
 
 /// The save dialog, for the page. `null` when the person cancels.
@@ -294,7 +296,7 @@ fn make_agent_face(ctx: &Ctx, params: Value) -> R {
     let small = pixels(&close, FACE_SIZE);
     let mut face = Vec::new();
     for quality in [92, 84, 74, 60, 40] {
-        face = render::jpeg(&small, FACE_SIZE, quality)?;
+        face = render::jpeg(&small, FACE_SIZE, quality);
         if face.len() <= FACE_BYTES {
             break;
         }
@@ -302,14 +304,14 @@ fn make_agent_face(ctx: &Ctx, params: Value) -> R {
     let (face_path, large_path) = (format!("pictures/face-{id}.jpg"), format!("pictures/face-{id}-512.png"));
     root.write_bytes(&face_path, &face)?;
     root.write_bytes(&large_path, &render::png(&pixels(&close, 512), 512)?)?;
-    let folder = root::full_path(ctx, &resource)?;
-    let picture = root::join(&folder, &face_path);
+    let (project, picture) = root::place(ctx, &resource, &face_path)?;
     Ok(json!({
         "avatar": avatar,
         "agentId": agent,
+        "projectId": project,
         "picture": picture,
-        "largePicture": root::join(&folder, &large_path),
-        "setPicture": ["rprp", "connections", "picture", agent, picture],
+        "largePicture": root::place(ctx, &resource, &large_path)?.1,
+        "next": "Set it: rprp connections picture <agentId> <folderPath of `rprp project get <projectId>`>/<picture>",
     }))
 }
 

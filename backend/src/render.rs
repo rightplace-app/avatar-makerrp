@@ -291,16 +291,21 @@ fn behind(scene: &Scene, view: &View, ground: &Ground, turn: &geom::M, far: f64,
 pub fn shadow(r: f64) -> f64 { 0.34 * (1.0 - geom::smoothstep(0.25, 1.0, r)) }
 
 pub fn png(rgba: &[u8], size: usize) -> Result<Vec<u8>, MethodError> {
-    use image::ImageEncoder;
     let mut out = Vec::new();
-    image::codecs::png::PngEncoder::new_with_quality(&mut out, image::codecs::png::CompressionType::Default, image::codecs::png::FilterType::Adaptive)
-        .write_image(rgba, size as u32, size as u32, image::ExtendedColorType::Rgba8)
-        .map_err(|error| MethodError::new(format!("The picture could not be written: {error}")))?;
+    let mut encoder = png::Encoder::new(&mut out, size as u32, size as u32);
+    encoder.set_color(png::ColorType::Rgba);
+    encoder.set_depth(png::BitDepth::Eight);
+    encoder.set_adaptive_filter(png::AdaptiveFilterType::Adaptive);
+    let written = encoder.write_header().and_then(|mut writer| {
+        writer.write_image_data(rgba)?;
+        writer.finish()
+    });
+    written.map_err(|error| MethodError::new(format!("The picture could not be written: {error}")))?;
     Ok(out)
 }
 
 /// A JPEG has no see-through places: they become white.
-pub fn jpeg(rgba: &[u8], size: usize, quality: u8) -> Result<Vec<u8>, MethodError> {
+pub fn jpeg(rgba: &[u8], size: usize, quality: u8) -> Vec<u8> {
     let rgb: Vec<u8> = rgba
         .chunks_exact(4)
         .flat_map(|p| {
@@ -308,9 +313,5 @@ pub fn jpeg(rgba: &[u8], size: usize, quality: u8) -> Result<Vec<u8>, MethodErro
             [p[0], p[1], p[2]].map(|c| ((u32::from(c) * a + 255 * (255 - a) + 127) / 255) as u8)
         })
         .collect();
-    let mut out = Vec::new();
-    image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, quality)
-        .encode(&rgb, size as u32, size as u32, image::ExtendedColorType::Rgb8)
-        .map_err(|error| MethodError::new(format!("The picture could not be written: {error}")))?;
-    Ok(out)
+    crate::jpeg::encode(&rgb, size, quality)
 }

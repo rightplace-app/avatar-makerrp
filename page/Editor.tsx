@@ -16,7 +16,7 @@ const PANELS: { value: Panel; label: string }[] = [
   { value: "body", label: "Body" },
   { value: "face", label: "Face" },
   { value: "objects", label: "Objects" },
-  { value: "background", label: "Background" },
+  { value: "background", label: "Scene" },
 ];
 const SAVE_AFTER_MS = 500;
 const ONE_STEP_MS = 700;
@@ -151,7 +151,7 @@ export function Editor({ ctx, api, avatar }: { ctx: AppletCtx; api: Api; avatar:
       <div className="avm-editor__body">
         <Stage {...shown} />
         <aside className="avm-panel" aria-label="What the avatar is made of">
-          <SegmentedToggle full value={panel} onChange={setPanel} options={PANELS} aria-label="Part" />
+          <div className="avm-panel__tabs"><SegmentedToggle full value={panel} onChange={setPanel} options={PANELS} aria-label="Part" /></div>
           <div className="avm-panel__scroll">
             {panel === "body" && <BodyPanel {...shown} />}
             {panel === "face" && <FacePanel {...shown} />}

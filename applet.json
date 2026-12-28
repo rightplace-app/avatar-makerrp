@@ -23,7 +23,7 @@
   "color": "#f472b6",
   "category": "Visual & Design",
   "description": "Make round little 3D characters, dress them, turn them and save them as pictures, or give each of your agents a face.",
-  "agent_instruction": "One Resource is one folder of avatars. An avatar is a look (JSON): shape, colours, face, objects and angle. makeAgentFace gives an agent (you, unless agentId names another) a face of its own and returns a small picture file; set it with the returned `rprp connections picture` command. createAvatar and updateAvatar take only what should differ. listParts names every part. exportImage writes a PNG or JPEG and returns its path.",
+  "agent_instruction": "One Resource is one folder of avatars. An avatar is a look (JSON): shape, colours, face, objects and angle. makeAgentFace gives an agent (you, unless agentId names another) a face of its own and returns a small picture file; set it with `rprp connections picture`, as the answer's next says. createAvatar and updateAvatar take only what should differ. listParts names every part. exportImage writes a PNG or JPEG. Paths are inside the project folder: folderPath of `rprp project get <projectId>` comes before them.",
   "maturity": "alpha",
   "published": true,
   "defaultTabType": "rightplace.avatar-maker.studio",
@@ -49,7 +49,6 @@
   "scopes": [
     "resources:read",
     "resources:write",
-    "projects:read",
     "fs:local:read",
     "fs:local:write",
     "native:capabilities",
@@ -826,7 +825,7 @@
       "category": "picture",
       "permission": "resources:write",
       "defaultEnabled": true,
-      "description": "Draw an avatar to a picture file, from any angle, and get its path.",
+      "description": "Draw an avatar to a picture file, from any angle, and get its place in the project folder.",
       "handler": "backend",
       "scope": "resource",
       "paramsSchema": {

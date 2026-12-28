@@ -47,3 +47,17 @@ cd backend && cargo test --release
 
 Contact sheets to look at: `SHEET=<folder> cargo test --release sheet`.
 Build into the app: `rprp app build --dir .` (Dev mode).
+
+`backend/rightplace-crates.lock` names crate set 1.93.0-4: the default set has no `caller()`.
+
+## Release
+
+Developed in `RightPlace-core-applet/products/avatar-maker`; released from
+`github.com/rightplace-app/avatar-makerrp`, which holds this folder alone and the signed packages
+in `release/`:
+
+1. In `RightPlace-core-applet`: raise the version (`rprp app set-version`), commit, push, then
+   `git subtree split --prefix=products/avatar-maker`.
+2. In a clean clone of `avatar-makerrp`: merge that commit, `rprp app build-locally --dir .`,
+   commit `release/`, push.
+3. List the version in the RightPlace Channel.
