@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "@rightplace/avatar-maker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "package": {
     "sdkVersion": "^0.1.0",
     "minHostVersion": "1.0.0-rc.20",
@@ -23,8 +23,8 @@
   "color": "#f472b6",
   "category": "Visual & Design",
   "description": "Make round little 3D characters, dress them, turn them and save them as pictures, or give each of your agents a face.",
-  "agent_instruction": "One Resource is one folder of avatars. An avatar is a look (JSON): shape, colours, face, objects and angle. makeAgentFace gives an agent (you, unless agentId names another) a face of its own and returns a small picture file; set it with `rprp connections picture`, as the answer's next says. createAvatar and updateAvatar take only what should differ. listParts names every part. exportImage writes a PNG or JPEG. Paths are inside the project folder: folderPath of `rprp project get <projectId>` comes before them.",
-  "maturity": "alpha",
+  "agent_instruction": "One Resource is one folder of avatars. An avatar is a look (JSON): shape, colours, face, objects and angle. makeAgentFace gives an agent (you, unless agentId names another) a face of its own and returns a small picture file and the command in `set` that puts it on the agent. makeAgentFaces does the same for several agents at once, each looking different from the others. createAvatar and updateAvatar take only what should differ. listParts names every part. exportImage writes a PNG or JPEG. Paths are inside the project folder: folderPath of `rprp project get <projectId>` comes before them.",
+  "maturity": "beta",
   "published": true,
   "defaultTabType": "rightplace.avatar-maker.studio",
   "resourceTypes": [
@@ -1213,6 +1213,254 @@
         "safety:write"
       ],
       "timeoutMs": 120000
+    },
+    {
+      "name": "@rightplace/avatar-maker.makeAgentFaces",
+      "category": "agents",
+      "permission": "resources:write",
+      "defaultEnabled": true,
+      "description": "Make faces for several agents at once, each different from the others, ready to be set as their pictures.",
+      "handler": "backend",
+      "scope": "resource",
+      "paramsSchema": {
+        "type": "object",
+        "properties": {
+          "resourceId": {
+            "type": "string"
+          },
+          "agentIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "description": "Whose faces: ids from `rprp connections agents --json`."
+          },
+          "again": {
+            "type": "boolean",
+            "description": "Throw the dice once more instead of keeping the face it has"
+          },
+          "look": {
+            "type": "object",
+            "properties": {
+              "body": {
+                "type": "object",
+                "properties": {
+                  "shape": {
+                    "type": "string",
+                    "description": "A body of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Main colour, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "The pattern's colour, such as #8fd3ff"
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "description": "A pattern of listParts"
+                  },
+                  "finish": {
+                    "type": "string",
+                    "description": "clay, gloss, pearl or toon"
+                  },
+                  "width": {
+                    "type": "number",
+                    "minimum": 0.7,
+                    "maximum": 1.4,
+                    "description": "1 is the shape's own"
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": 0.7,
+                    "maximum": 1.4,
+                    "description": "1 is the shape's own"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "eyes": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "Eyes of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "Iris of \"one\", such as #8fd3ff"
+                  },
+                  "size": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 1.8
+                  },
+                  "gap": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 1.7,
+                    "description": "How far apart"
+                  },
+                  "height": {
+                    "type": "number",
+                    "minimum": -1,
+                    "maximum": 1,
+                    "description": "0 is the shape's own"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "mouth": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "A mouth of listParts"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  },
+                  "size": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 2
+                  }
+                },
+                "additionalProperties": false
+              },
+              "cheeks": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "blush, freckles or none"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Colour, such as #8fd3ff"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "arms": {
+                "type": "string",
+                "description": "Arms of listParts"
+              },
+              "feet": {
+                "type": "string",
+                "description": "Feet of listParts"
+              },
+              "objects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Leave out for a new object"
+                    },
+                    "part": {
+                      "type": "string",
+                      "description": "An object of listParts, such as beanie"
+                    },
+                    "color": {
+                      "type": "string",
+                      "description": "Main colour or \"body\", such as #8fd3ff"
+                    },
+                    "color2": {
+                      "type": "string",
+                      "description": "Second colour or \"body\", such as #8fd3ff"
+                    },
+                    "size": {
+                      "type": "number",
+                      "minimum": 0.3,
+                      "maximum": 2.5,
+                      "description": "1 is its own size"
+                    },
+                    "spin": {
+                      "type": "number",
+                      "description": "Degrees about its own axis"
+                    },
+                    "at": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "description": "Where on the body, in degrees: [around, up]. [0,0] is the front, [90,0] the right of the picture, [0,90] the top. Worn things such as glasses ignore it."
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "maxItems": 24,
+                "description": "Replaces every object. To add or remove one, use addObjects and removeObjects of updateAvatar."
+              },
+              "background": {
+                "type": "object",
+                "properties": {
+                  "style": {
+                    "type": "string",
+                    "description": "none, plain or fade"
+                  },
+                  "color": {
+                    "type": "string",
+                    "description": "Top, such as #8fd3ff"
+                  },
+                  "color2": {
+                    "type": "string",
+                    "description": "Bottom, such as #8fd3ff"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "view": {
+                "type": "object",
+                "properties": {
+                  "turn": {
+                    "type": "number",
+                    "description": "Degrees to the side; 0 looks straight ahead"
+                  },
+                  "tilt": {
+                    "type": "number",
+                    "minimum": -80,
+                    "maximum": 80,
+                    "description": "Degrees from above"
+                  },
+                  "zoom": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 3,
+                    "description": "1 shows the whole avatar"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false,
+            "description": "Only what should differ; the rest stays"
+          }
+        },
+        "required": [
+          "resourceId",
+          "agentIds"
+        ],
+        "additionalProperties": false
+      },
+      "returnsSchema": {},
+      "tags": [
+        "kind:action",
+        "safety:write"
+      ],
+      "timeoutMs": 120000
     }
   ],
   "tools": [
@@ -1224,9 +1472,16 @@
     "@rightplace/avatar-maker.updateAvatar",
     "@rightplace/avatar-maker.deleteAvatar",
     "@rightplace/avatar-maker.exportImage",
-    "@rightplace/avatar-maker.makeAgentFace"
+    "@rightplace/avatar-maker.makeAgentFace",
+    "@rightplace/avatar-maker.makeAgentFaces"
   ],
   "skills": [
+    {
+      "id": "handed-context",
+      "title": "What you can do with a handed item",
+      "description": "The short text an agent gets together with an rpid of this Applet. Read a fuller skill before acting.",
+      "path": "skills/handed-context.md"
+    },
     {
       "id": "give-an-agent-a-face",
       "title": "Give an agent a face",
@@ -1236,6 +1491,10 @@
         {
           "method": "@rightplace/avatar-maker.makeAgentFace",
           "critical": true
+        },
+        {
+          "method": "@rightplace/avatar-maker.makeAgentFaces",
+          "critical": false
         }
       ]
     },
@@ -1279,6 +1538,10 @@
         },
         {
           "method": "@rightplace/avatar-maker.makeAgentFace",
+          "critical": false
+        },
+        {
+          "method": "@rightplace/avatar-maker.makeAgentFaces",
           "critical": false
         }
       ]

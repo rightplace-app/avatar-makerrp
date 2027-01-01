@@ -41,7 +41,7 @@ A team: write the shared part once and pass it with every call, with the same `v
 
 `look.objects` is the whole list: what you do not name there is not worn.
 
-For agents use `makeAgentFace` with the same `look` and each one's `agentId`, then set the pictures
+For agents use `makeAgentFaces` with their `agentIds` and the shared `look`, then set the pictures
 as the skill "Give an agent a face" says.
 
 ## Check the set

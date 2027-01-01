@@ -26,12 +26,15 @@ rp_applet_guest::methods! {
     exportImage => export_image,
     saveImageAs => save_image_as,
     makeAgentFace => make_agent_face,
+    makeAgentFaces => make_agent_faces,
 }
 
 const SIZES: std::ops::RangeInclusive<u64> = 32..=2048;
 /// What RightPlace keeps as an agent's picture is about 14 KB, a 128 x 128 one.
 const FACE_SIZE: usize = 128;
 const FACE_BYTES: usize = 13_500;
+/// Faces made by one `makeAgentFaces` call.
+const MAX_FACES: usize = 20;
 
 fn health(ctx: &Ctx, _: Value) -> R {
     Ok(json!({ "ok": true, "appletId": ctx.applet_id }))
@@ -252,51 +255,82 @@ fn save_image_as(ctx: &Ctx, params: Value) -> R {
     Ok(json!({ "path": path }))
 }
 
-/// The milestone: one agent, one face of its own. The first call draws it from the agent's id, so an
-/// agent looks the same again in another folder; `again` throws the dice once more.
-fn make_agent_face(ctx: &Ctx, params: Value) -> R {
-    let resource = text(&params, "resourceId")?;
-    let caller = rp_applet_guest::caller().filter(|c| c.kind == "agent");
-    let own = caller.as_ref().and_then(|c| c.agent.as_ref()?.connection_id.clone());
-    let agent = match params["agentId"].as_str().map(str::trim).filter(|s| !s.is_empty()) {
-        Some(id) => id.to_owned(),
-        None => own.clone().ok_or_else(|| MethodError::invalid("Say whose face it is: pass `agentId`, an id from `rprp connections agents --json`"))?,
-    };
-    let own_name = caller.filter(|_| own.as_deref() == Some(agent.as_str())).map(|c| c.name).unwrap_or_default();
+/// How many of the other agents' faces already have this shape or this colour.
+fn likeness(look: &Value, others: &[Value]) -> usize {
+    let same = |part: &str| others.iter().filter(|other| other["body"][part] == look["body"][part]).count();
+    same("shape") + same("color")
+}
+
+/// A face for a new agent: drawn from its id, unless another agent in this folder already has that
+/// shape or colour; then from the id and a number, so the same folder draws the same face again.
+fn distinct(first: &str, others: &[Value]) -> Result<(String, Value), MethodError> {
+    let mut best: Option<(usize, String, Value)> = None;
+    for turn in 0..40 {
+        let seed = if turn == 0 { first.to_owned() } else { format!("{first}#{turn}") };
+        let look = look::random(&seed)?;
+        let score = likeness(&look, others);
+        if best.as_ref().is_none_or(|(least, ..)| score < *least) {
+            best = Some((score, seed, look));
+        }
+        if score == 0 {
+            break;
+        }
+    }
+    let (_, seed, look) = best.expect("the first turn always sets one");
+    Ok((seed, look))
+}
+
+/// The avatar of each agent, made or changed in one write of the folder.
+fn agent_avatars(ctx: &Ctx, params: &Value, agents: &[(String, String)]) -> Result<Vec<Value>, MethodError> {
     let again = params["again"] == true;
     let patch = params["look"].as_object().map_or_else(|| json!({}), |_| params["look"].clone());
-
-    let avatar = change(ctx, &params, |root| {
-        let found = all(root)?.into_iter().find(|a| a["agent"]["connectionId"] == agent.as_str());
-        let mut avatar = match found {
-            Some(mut avatar) => {
-                if again {
-                    let seed = rp_applet_guest::uuid_v4();
-                    avatar["look"] = look::random(&seed)?;
-                    avatar["seed"] = json!(seed);
+    change(ctx, params, |root| {
+        let existing = all(root)?;
+        let of = |a: &Value, agent: &str| a["agent"]["connectionId"] == agent;
+        // The looks to stay apart from: every agent's face that this call does not draw anew.
+        let mut others: Vec<Value> = existing
+            .iter()
+            .filter(|a| a["agent"].is_object() && !(again && agents.iter().any(|(id, _)| of(a, id))))
+            .map(|a| a["look"].clone())
+            .collect();
+        let mut made = Vec::new();
+        for (agent, own_name) in agents {
+            let mut avatar = match existing.iter().find(|a| of(a, agent)) {
+                Some(found) => {
+                    let mut avatar = found.clone();
+                    if again {
+                        let (seed, look) = distinct(&rp_applet_guest::uuid_v4(), &others)?;
+                        avatar["look"] = look;
+                        avatar["seed"] = json!(seed);
+                    }
+                    avatar["name"] = json!(name_or(params, avatar["name"].as_str().unwrap_or("Agent")));
+                    avatar["updatedAt"] = json!(rp_applet_guest::now_ms().floor());
+                    avatar
                 }
-                avatar["name"] = json!(name_or(&params, avatar["name"].as_str().unwrap_or("Agent")));
-                avatar["updatedAt"] = json!(rp_applet_guest::now_ms().floor());
-                avatar
-            }
-            None => {
-                let seed = if again { rp_applet_guest::uuid_v4() } else { agent.clone() };
-                let mut avatar = new_avatar(&name_or(&params, if own_name.is_empty() { "Agent" } else { &own_name }), &seed, look::random(&seed)?);
-                avatar["agent"] = json!({ "connectionId": agent });
-                avatar
-            }
-        };
-        avatar["look"] = look::checked(&look::merged(&avatar["look"], &patch))?;
-        save(root, &avatar)?;
-        Ok(avatar)
-    })?;
+                None => {
+                    let first = if again { rp_applet_guest::uuid_v4() } else { agent.clone() };
+                    let (seed, look) = distinct(&first, &others)?;
+                    let mut avatar = new_avatar(&name_or(params, if own_name.is_empty() { "Agent" } else { own_name }), &seed, look);
+                    avatar["agent"] = json!({ "connectionId": agent });
+                    avatar
+                }
+            };
+            avatar["look"] = look::checked(&look::merged(&avatar["look"], &patch))?;
+            save(root, &avatar)?;
+            others.push(avatar["look"].clone());
+            made.push(avatar);
+        }
+        Ok(made)
+    })
+}
 
+/// The two pictures of an agent's face, and what an agent needs to set it: a short answer.
+fn agent_face(ctx: &Ctx, root: &Root, resource: &str, agent: &str, avatar: &Value) -> R {
     // An agent's picture is a small circle: it always has a ground, and the avatar fills it.
     let mut close = avatar["look"].clone();
     if close["background"]["style"] == "none" {
         close["background"]["style"] = json!("fade");
     }
-    let root = Root::open(ctx)?;
     let id = avatar["id"].as_str().unwrap_or_default();
     let small = pixels(&close, FACE_SIZE);
     let mut face = Vec::new();
@@ -309,15 +343,62 @@ fn make_agent_face(ctx: &Ctx, params: Value) -> R {
     let (face_path, large_path) = (format!("pictures/face-{id}.jpg"), format!("pictures/face-{id}-512.png"));
     root.write_bytes(&face_path, &face)?;
     root.write_bytes(&large_path, &render::png(&pixels(&close, 512), 512)?)?;
-    let (project, picture) = root::place(ctx, &resource, &face_path)?;
+    let (project, picture) = root::place(ctx, resource, &face_path)?;
+    let set = format!(
+        "rprp connections picture {agent} \"$(rprp project get {} --jq .project.folderPath)/{picture}\"",
+        project.as_str().unwrap_or_default()
+    );
     Ok(json!({
-        "avatar": avatar,
         "agentId": agent,
+        "avatarId": id,
+        "name": avatar["name"],
+        "shape": avatar["look"]["body"]["shape"],
+        "color": avatar["look"]["body"]["color"],
         "projectId": project,
         "picture": picture,
-        "largePicture": root::place(ctx, &resource, &large_path)?.1,
-        "next": "Set it: rprp connections picture <agentId> <folderPath of `rprp project get <projectId>`>/<picture>",
+        "largePicture": root::place(ctx, resource, &large_path)?.1,
+        "set": set,
     }))
+}
+
+/// The milestone: one agent, one face of its own. The first call draws it from the agent's id, so an
+/// agent looks the same again in another folder unless that face is taken there; `again` throws the
+/// dice once more.
+fn make_agent_face(ctx: &Ctx, params: Value) -> R {
+    let resource = text(&params, "resourceId")?;
+    let caller = rp_applet_guest::caller().filter(|c| c.kind == "agent");
+    let own = caller.as_ref().and_then(|c| c.agent.as_ref()?.connection_id.clone());
+    let agent = match params["agentId"].as_str().map(str::trim).filter(|s| !s.is_empty()) {
+        Some(id) => id.to_owned(),
+        None => own.clone().ok_or_else(|| MethodError::invalid("Say whose face it is: pass `agentId`, an id from `rprp connections agents --json`"))?,
+    };
+    let own_name = caller.filter(|_| own.as_deref() == Some(agent.as_str())).map(|c| c.name).unwrap_or_default();
+    let avatar = agent_avatars(ctx, &params, &[(agent.clone(), own_name)])?.remove(0);
+    let mut answer = agent_face(ctx, &Root::open(ctx)?, &resource, &agent, &avatar)?;
+    answer["next"] = json!("Set it: run the command in `set`.");
+    Ok(answer)
+}
+
+/// Faces for several agents at once, none with the shape and colour of another where there is room.
+fn make_agent_faces(ctx: &Ctx, params: Value) -> R {
+    let resource = text(&params, "resourceId")?;
+    let mut agents: Vec<(String, String)> = Vec::new();
+    for id in params["agentIds"].as_array().into_iter().flatten() {
+        let id = id.as_str().map(str::trim).filter(|s| !s.is_empty()).ok_or_else(|| MethodError::invalid("`agentIds` is a list of ids from `rprp connections agents --json`"))?;
+        if !agents.iter().any(|(known, _)| known == id) {
+            agents.push((id.to_owned(), String::new()));
+        }
+    }
+    if agents.is_empty() || agents.len() > MAX_FACES {
+        return Err(MethodError::invalid(format!("`agentIds` names 1 to {MAX_FACES} agents")));
+    }
+    // One name for several agents would hide who is who.
+    let mut params = params;
+    params["name"] = Value::Null;
+    let avatars = agent_avatars(ctx, &params, &agents)?;
+    let root = Root::open(ctx)?;
+    let faces = agents.iter().zip(&avatars).map(|((agent, _), avatar)| agent_face(ctx, &root, &resource, agent, avatar)).collect::<Result<Vec<_>, _>>()?;
+    Ok(json!({ "faces": faces, "next": "Set them: run each face's `set` command." }))
 }
 
 fn get_resource_context(ctx: &Ctx, params: Value) -> R {

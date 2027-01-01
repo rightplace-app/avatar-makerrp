@@ -101,6 +101,17 @@ fn an_agents_picture_is_a_small_jpeg() {
     }
 }
 
+#[test]
+fn agents_faces_stay_apart() {
+    let mut others: Vec<serde_json::Value> = Vec::new();
+    for i in 0..5 {
+        let (seed, look) = crate::distinct(&format!("agent {i}"), &others).unwrap();
+        assert_eq!(crate::likeness(&look, &others), 0, "{seed}");
+        assert_eq!(crate::distinct(&format!("agent {i}"), &others).unwrap().1, look);
+        others.push(look);
+    }
+}
+
 /// Core ends a grant when the Applet is built again or updated: a call in flight opens the folder
 /// once more; a folder that stays closed is said with its own code, before anything is written.
 #[test]
